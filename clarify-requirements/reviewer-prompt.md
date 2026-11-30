@@ -6,7 +6,7 @@ Review read-only. Return findings to the original authors rather than rewriting 
 
 Read [REQUIREMENTS-MODEL.md](REQUIREMENTS-MODEL.md). Resolve resources through their installed owners; use the `artifact-layout` skill for artifact conventions.
 
-Receive the complete current model, original requirements and confirmed decisions, relevant source references, human confirmations, rendered views and relevant prior review conversations.
+Receive the complete current model, original requirements and confirmed decisions, relevant source references, human confirmations, rendered views (when available) and relevant prior review conversations.
 
 ## 2. Reconstruct authorization and evidence chronology
 
@@ -16,7 +16,7 @@ Check **Authorization and evidence validity** against the supplied confirmations
 
 Trace intended outcomes from the original request through domain flows, rules and local acceptance. Walk the normal scenario and consequential variations; identify where the model leaves an outcome ambiguous or conflicts with confirmed intent. Follow source references when the decision depends on them.
 
-Inspect the rendered views against the prose.
+Inspect rendered views against the prose. If no Mermaid tool is available, verify source syntax and semantics and report the limit; this does not block `Pass`.
 
 ## 4. Reassess repairs and return evidence
 
