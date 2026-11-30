@@ -52,7 +52,7 @@ AI：已按确认的版本写入。
 - Vary consequential boundaries and failure cases to expose business rules.
 - Use consistent domain terms for distinctions that change rules or outcomes.
 - Investigate accessible facts before asking the human.
-- Resolve upstream business choices before their dependent details.
+- Resolve upstream business choices before their dependent details, one cohesive topic at a time unless the human asks to batch them.
 
 ## Workflow
 
@@ -84,6 +84,8 @@ Apply progressive modeling within the assigned scope.
 - Use Mermaid views where they help explain the overall flow and relationships.
 
 Retain imposed technical constraints when they affect requirements. Leave realization choices to subsequent design.
+
+Confirm the macro overview before advancing to micro groups and their open decisions.
 
 ## Micro requirements
 

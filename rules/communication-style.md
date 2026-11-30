@@ -54,3 +54,5 @@ Prefer the agent-provided Mermaid tool to render and validate diagrams. If unava
 ## Ask when human judgment is needed
 
 Apply the clarification guidance above when asking consequential questions. Make the options, tradeoffs, recommendation and decision needed clear.
+
+Avoid asking the human to settle multiple unrelated decisions in one turn; focus on one cohesive topic at a time unless they ask to batch them.
