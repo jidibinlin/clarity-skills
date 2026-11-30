@@ -30,7 +30,7 @@ Required views have rendered visual-inspection evidence when an agent-provided M
 
 ## Authorization and evidence validity
 
-Specification content has human confirmation before it is written; candidate content remains in conversation. The original author and independent original reviewer carry repairs through to Pass.
+Specification content—including reconciled macro updates and cross-flow acceptance—has human confirmation before it is written; candidate content remains in conversation. The original author and independent original reviewer carry repairs through to Pass.
 
 Review and final human approval concern the current result. Final approval is distinct from write consent and does not authorize the next stage. `artifact-layout` owns workspace and artifact conventions.
 

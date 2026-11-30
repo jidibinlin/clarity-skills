@@ -168,7 +168,7 @@ Before writing, show the exact confirmed content and its destination to the huma
 
 Write only confirmed content into canonical sections. Preserve its concrete diagrams, tables, declarations and essential rationale; do not replace them with summaries.
 
-Reconcile affected decisions and references while preserving unaffected confirmed content.
+Reconcile affected decisions and references while preserving unaffected confirmed content; include those reconciled updates in the confirmation before writing.
 
 ## Final review
 
