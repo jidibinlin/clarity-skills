@@ -4,7 +4,7 @@ These criteria guide both construction and review of requirements. Import this r
 
 ## Scope and domain meaning
 
-The model explains the problem, affected actors, intended outcomes and selected scope. Existing/preserved, new and changed behavior are distinguishable, along with external responsibilities and exclusions. Confirmed target decisions take precedence over observed legacy behavior.
+The model explains the problem, affected actors, intended outcomes and selected scope. Existing/preserved, new and changed behavior are distinguishable, along with external responsibilities and exclusions. Confirmed target decisions take precedence over observed legacy behavior. The compatibility stance is explicit—whether backward compatibility is required or breaking changes are allowed, and why.
 
 Concepts and relationships explain the rules: ownership, meaningful distinctions, relevant states and transitions. Behavior has clear triggers, conditions and observable outcomes, including consequential boundaries and failures. Material business choices are resolved rather than left for an implementer to guess.
 

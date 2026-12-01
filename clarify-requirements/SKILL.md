@@ -81,6 +81,7 @@ Apply progressive modeling within the assigned scope.
 - Clarify the problem, intended outcomes and business boundaries.
 - Identify the main actors, core concepts and end-to-end business flow.
 - Distinguish required changes from preserved behavior and exclusions.
+- State the compatibility stance explicitly (whether backward compatibility is required or direct breaking replacement is allowed, and why).
 - Use Mermaid views where they help explain the overall flow and relationships.
 
 Retain imposed technical constraints when they affect requirements. Leave realization choices to subsequent design.

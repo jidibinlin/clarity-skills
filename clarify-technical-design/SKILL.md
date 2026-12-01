@@ -109,6 +109,7 @@ Settle:
 - State ownership and core data flow.
 - Required scenarios and cross-boundary collaboration.
 - Reuse and necessary changes.
+- Compatibility stance (whether to preserve compatibility or replace directly without compatibility layers).
 - Dependencies on other design groups.
 
 Trace required scenarios through owners, state and core interactions.

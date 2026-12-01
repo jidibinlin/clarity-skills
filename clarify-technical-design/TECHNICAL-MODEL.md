@@ -25,6 +25,7 @@ Make implementation constraints explicit.
 - Identify governing requirements, approved decisions and scope. When code conflicts with approved decisions, the decisions take precedence.
 - Explain the purpose, rationale, tradeoffs and consequences of key decisions.
 - State ownership, invariants, collaboration and resource constraints, plus applicable repository conventions.
+- Record the compatibility stance (required compatibility or explicit no-compatibility/direct-replacement decision) and its basis.
 
 ## Concrete design realization
 
