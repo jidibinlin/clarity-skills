@@ -105,6 +105,8 @@ Revisit the macro requirements model when group clarification changes the overal
 
 ## Write confirmed model content
 
+Read `artifact-layout` before creating or writing workspace files.
+
 Integrate confirmed overviews and groups as clarification progresses.
 
 - Carry their diagrams, tables, scenarios, rules, acceptance criteria and essential explanations into the model. Do not replace them with prose summaries.
