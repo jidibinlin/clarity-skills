@@ -131,6 +131,7 @@ Apply progressive modeling within the group. Turn the current macro model into i
 - Use the current macro model as the technical direction for the group’s micro proposal.
 - Clarify changes, data structures, interfaces and exception cases with the human.
 - Consider data definitions and sequences together. Choose the starting point based on the design problem.
+- Align key decisions, invariants and failure boundaries with diagrams and tables first; present the complete declarations and contracts when confirming the group for writing.
 
 During clarification, use the applicable sections of
 [TECHNICAL-MODEL.md](TECHNICAL-MODEL.md) as prompts, especially:

@@ -16,7 +16,7 @@ Cross-check the full file tree, declarations and interfaces against those traces
 
 Inspect rendered diagrams and supporting source/feasibility evidence; if no Mermaid tool is available, verify source syntax and semantics and note the limit without blocking **Pass**. Compare the limited macro-flow plan with project test facilities, participants and expected outcomes. Distinguish planned tests from checks already performed.
 
-Compare the definitions and flows presented for human confirmation with the current model; ensure integration preserved their concrete content. Check progressive agreement and prior confirmation of written content. Preserve the approved target's authority over legacy code, while leaving ordinary implementation judgment available within the design.
+Compare the definitions and flows presented for human confirmation with the current model; ensure integration preserved their concrete content. Check progressive agreement and prior confirmation of written content. Preserve the approved target's authority over legacy code, and leave ordinary implementation choices (internal control flow, local names, helper flags or log literals) to the implementer—do not require step-by-step pseudocode when boundary contracts, invariants and failure paths are complete.
 
 ## Report and reassess
 
