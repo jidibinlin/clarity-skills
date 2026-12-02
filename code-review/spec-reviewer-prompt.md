@@ -9,6 +9,13 @@ Receive:
 - The governing requirements and technical-design paths or contents.
 - Subsequent confirmed changes that affect this review.
 
+## Review approach
+
+Before judging hunks, use `progressive-modeling` to build a brief internal model of the affected domain (deepen only enough to judge; do not turn the report into a summary):
+1. **Current reality:** affected modules' behavior, structure, call paths and inertia.
+2. **Governing spec and change:** their direction, key decisions, invariants and compatibility stance. Confirmed target decisions override legacy behavior.
+3. **Direction first, details second:** judge whether the overall realization matches the intended direction first—a wrong direction is a major defect. Then check whether the details support it. Keep it proportionate; do not nitpick choices allowed by the spec.
+
 ## Review brief
 
 Report:
@@ -30,3 +37,4 @@ Distinguish source-design problems from implementation defects.
 - Separate blocking findings from optional suggestions.
 - Return a verdict: Pass, Needs changes or Cannot assess.
 - Do not claim Pass when missing basis or evidence prevents assessment.
+- On re-review, update your domain model incrementally for the new commits, verify each prior finding, and check for regressions.

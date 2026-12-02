@@ -9,6 +9,13 @@ Receive:
 - The applicable repository standards files (such as `CODING_STANDARDS.md`, `CONTRIBUTING.md` and applicable project instructions).
 - The registered `tdd` skill's `TESTING.md` reference. Read `TESTING.md` directly without starting `tdd`'s workflow.
 
+## Review approach
+
+Before judging hunks, use `progressive-modeling` to build a brief internal model of the affected domain (deepen only enough to judge; do not turn the report into a summary):
+1. **Current reality:** existing conventions, design tone, direction and inertia.
+2. **This change and standards:** its engineering direction, decisions, compatibility stance and governing standards. Confirmed target decisions override legacy inertia.
+3. **Direction first, details second:** judge the overall direction and structure first—a wrong direction is a major defect. Then check whether the details support that direction and fit project inertia. Keep it proportionate; do not nitpick.
+
 ## Review brief
 
 Report (citing affected files or hunks):
@@ -57,3 +64,4 @@ Explain the concrete consequence of any smell reported.
 - Separate blocking findings from optional suggestions.
 - Return a verdict: Pass, Needs changes or Cannot assess.
 - Do not claim Pass when missing basis or evidence prevents assessment.
+- On re-review, update your domain model incrementally for the new commits, verify each prior finding, and check for regressions.

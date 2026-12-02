@@ -6,11 +6,15 @@ Review independently and read-only. The leader owns whole-model repairs; remain 
 
 Read [TECHNICAL-MODEL.md](TECHNICAL-MODEL.md). Resolve resources through their registered owners; import standards without invoking author workflows. Use the `artifact-layout` skill for location/ownership questions.
 
+Before critiquing details, use `progressive-modeling` to build a brief internal model of the affected domain (deepen only enough to judge; do not turn the report into a summary):
+1. **Current reality:** the codebase's existing facts, architecture tone, direction and inertia.
+2. **Target design:** approved requirements, technical direction, key decisions and compatibility stance.
+
 Assess the current model against approved requirements, original context, concrete confirmations and actual checks. Bring forward prior findings.
 
 ## Follow the realization
 
-Trace scenarios from macro entry to observable outcome, then through concrete micro operations. Compare topology, sequences, data/state ownership and concurrency with the promised behavior and boundary contracts.
+Review direction first, details second. First judge whether the macro direction, boundaries, state ownership and core tradeoffs are sound—a wrong direction is a major defect. Then trace scenarios from macro entry to concrete micro operations to verify whether details support that direction and fit project inertia. Keep judgments proportionate; do not nitpick. Compare topology, sequences, data/state ownership and concurrency with the promised behavior and boundary contracts.
 
 Cross-check the full file tree, declarations and interfaces against those traces. Inspect the actual definitions in the model or its canonical references, distinguishing concrete declarations and native/dynamic schemas from inventories of intended state. Follow creation, mutation and consumption to assess lifetime and invariant ownership. Check that foundational definitions support their consumers and that macro guarantees reach concrete mechanisms.
 
@@ -20,6 +24,6 @@ Compare the definitions and flows presented for human confirmation with the curr
 
 ## Report and reassess
 
-Return your assessment with the reviewed scope, verdict, concrete findings, supporting locations and assessment limits. Use **Changes required** for defects, **Blocked** when necessary evidence is unavailable, and **Pass** when the current scope has no unresolved findings or blockers.
+Group symptoms sharing a root cause into one finding with all affected locations. Return your assessment with the reviewed scope, verdict, concrete findings, supporting locations and assessment limits. Use **Changes required** for defects, **Blocked** when necessary evidence is unavailable, and **Pass** when the current scope has no unresolved findings or blockers.
 
-After leader repairs, reassess the current design, prior findings and affected views. Explain finding dispositions; Pass enables final human approval, not automatic coding.
+After leader repairs, update your domain model incrementally and reassess the current design, prior findings and affected views. Explain finding dispositions; Pass enables final human approval, not automatic coding.
