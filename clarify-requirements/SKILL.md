@@ -37,13 +37,13 @@ Once there is a working draft, refine it with the human.
 **Example:**
 
 ```text
-AI：当前草案包含 [A]、[B]、[C]。
-用户：把 [B] 改成 [B′]。
-AI：已在当前草案中把 [B] 换成 [B′]，[A] 和 [C] 不变。
-用户：再补上 [D]。
-AI：合并两次修改后的完整草案是：[A]、[B′]、[C]、[D]。可以按这版写入吗？
-用户：可以。
-AI：已按确认的版本写入。
+AI: The current draft contains [A], [B], and [C].
+User: Change [B] to [B'].
+AI: Replaced [B] with [B'] in the current draft; [A] and [C] remain unchanged.
+User: Also add [D].
+AI: The complete draft combining both changes is [A], [B'], [C], and [D]. Can I write this version?
+User: Yes.
+AI: Written using the confirmed version.
 ```
 
 ### Scenarios and domain concepts
