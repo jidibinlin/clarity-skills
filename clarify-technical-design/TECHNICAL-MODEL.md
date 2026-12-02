@@ -130,6 +130,7 @@ References use file-level links. Identify specific functions or sections by name
 | "First inspected X, then ran probe Y, then found Z" | State the relevant baseline capability and its consequence for the chosen design, not the investigation chronology. |
 | Repeated "not real RPC/database/end-to-end verification" disclaimers | Preserve actual guarantee limits or unresolved feasibility beside the affected contract, and substitutions beside the planned flow. Report limits of performed checks with the review evidence. |
 | Step-by-step pseudocode, local variable names, internal helper flags or log literals in interface comments | Define boundary invariants, ordering constraints and failure semantics; put collaboration order in sequences and failure paths in matrices instead of repeating them as pseudocode. |
+| Dense, semicolon-chained paragraphs or coined shorthand jargon | Use plain, complete sentences, concrete behavior, short bullets and tables so a human reviewer can scan and verify the design without decoding abstractions. |
 
 ## Delivery criteria
 

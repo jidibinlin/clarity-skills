@@ -51,6 +51,13 @@ Use Mermaid for these diagrams where it can express the required view. Use table
 
 Prefer the agent-provided Mermaid tool to render and validate diagrams. If unavailable, report the limit rather than looking for Chrome or a separate Mermaid MCP. Explain the key implications alongside the diagram.
 
+### Write plainly
+
+In human-facing explanations and written documents, clarity overrides terse or telegraphic brevity.
+
+- Use natural, complete sentences with clear subjects ("who does what, and when"). Do not pack multiple rules into one semicolon-chained paragraph; use short bullets or tables instead.
+- Use standard engineering terms and concrete behavior instead of coined compressed jargon.
+
 ## Ask when human judgment is needed
 
 Apply the clarification guidance above when asking consequential questions. Make the options, tradeoffs, recommendation and decision needed clear.

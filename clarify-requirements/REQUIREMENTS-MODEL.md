@@ -12,7 +12,7 @@ Imposed technical constraints belong here when they affect the requirements; ack
 
 ## Coherent domain flows
 
-Related concepts, behavior and rules form a coherent account of who acts, what happens and why. Confirmed refinements are integrated into their owning sections. The model is a clean current account, not accumulated interview rounds or patch notes, and is understandable without the conversation.
+Related concepts, behavior and rules form a coherent account of who acts, what happens and why. Confirmed refinements are integrated into their owning sections. The model is a clean current account, not accumulated interview rounds or patch notes, written in plain scannable prose rather than dense telegraphic jargon, and is understandable without the conversation.
 
 ### Local acceptance
 
