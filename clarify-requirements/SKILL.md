@@ -116,7 +116,7 @@ Keep unconfirmed proposals in conversation, not candidate files.
 
 ## Final review
 
-- Submit the complete current model, its sources and confirmation evidence to an independent review subagent using [reviewer-prompt.md](reviewer-prompt.md).
+- Submit the complete current model, its sources and confirmation evidence to an independent review subagent. Pass [reviewer-prompt.md](reviewer-prompt.md) as a prompt reference for the reviewer to read directly; the caller does not need to read it.
 - The original author repairs findings. Ask the original reviewer if findings are unclear. The same reviewer reassesses.
 - Obtain final human approval after Pass.
 

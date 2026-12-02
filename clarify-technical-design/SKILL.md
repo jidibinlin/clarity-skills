@@ -14,8 +14,6 @@ Follow [TECHNICAL-MODEL.md](TECHNICAL-MODEL.md) as the authoring and review stan
 - Follow the [workflow for your role](roles-and-collaboration.md). When assigning a group, use the leader's session handoff before reporting it ready.
 - Read the registered `progressive-modeling` skill and apply it within the assigned design scope.
 - Inspect the relevant repository baseline. Recover missing or stale design context only within the affected scope.
-- Use the `artifact-layout` skill for documents produced by this skill: file locations, directory layout and writing boundaries.
-- Use the `collaboration-guidance` skill for reusable scouts.
 - Resolve cross-skill resources through registered owners. Reading a standard does not start its workflow.
 
 ## Clarification methods
@@ -51,7 +49,7 @@ AI：已按确认的版本写入。
 
 The diagram shows the leader's whole-stage route.
 
-For multi-designer work, see the [collaboration example](roles-and-collaboration.md#multi-designer-collaboration).
+For multi-designer work, see [multi-designer-example.md](multi-designer-example.md) (read only when coordinating multiple designers).
 It shows direct human clarification, human-led progression and dependency-based coordination.
 
 ```mermaid
@@ -99,7 +97,7 @@ Reconfirm a changed macro basis before dependent micro design.
 
 Apply progressive modeling within this scope. Establish a working macro model before advancing dependent design.
 
-Use your own scouts from this stage; begin their preparation once likely investigation scopes are known, following `collaboration-guidance`.
+From this stage, use reusable scouts for factual investigation; once likely investigation scopes are known, read `collaboration-guidance` and begin warming them up.
 
 Clarify the technical direction within this scope with the human.
 
@@ -144,7 +142,7 @@ During clarification, use the applicable sections of
 ## Document organization
 
 Use one `technical.md` for simple scopes.
-Use linked `technical/<group>.md` parts when groups need separate writers. Follow `artifact-layout`.
+Use linked `technical/<group>.md` parts when groups need separate writers.
 These files form one model. Name parts by design scope, not agent identity.
 
 For a split model, workspace file responsibilities are:
@@ -163,6 +161,8 @@ Local parts supply concrete detail and canonical references, without repeating g
 
 ## Write confirmed model content
 
+Read `artifact-layout` before creating or writing workspace files.
+
 Keep unconfirmed proposals in the conversation, not model files.
 
 Before writing, show the exact confirmed content and its destination to the human.
@@ -175,7 +175,7 @@ Reconcile affected decisions and references while preserving unaffected confirme
 
 The leader organizes this whole-model stage and repairs findings across the complete model.
 
-- Submit the complete model, including all linked parts, sources and evidence to an independent reviewer using [reviewer-prompt.md](reviewer-prompt.md).
+- Submit the complete model, including all linked parts, sources and evidence to an independent reviewer. Pass [reviewer-prompt.md](reviewer-prompt.md) as a prompt reference for the reviewer to read directly; the leader does not need to read it.
 - The same reviewer reassesses after repairs.
 - Obtain final human approval after Pass.
 
