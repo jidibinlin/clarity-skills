@@ -15,6 +15,7 @@ import uuid
 from pathlib import Path
 
 from materials import (
+    ANTIGRAVITY_ACP_PROVIDER,
     SubmissionError,
     command,
     nix_environment,
@@ -136,15 +137,108 @@ def host_token(omp, provider):
     return None
 
 
-def role_payload(roles):
+def host_antigravity_acp_assets():
+    configured = os.environ.get("PI_CODING_AGENT_DIR", "").strip()
+    if configured:
+        agent_dir = Path(configured).expanduser()
+    else:
+        agent_dir = Path.home() / (os.environ.get("PI_CONFIG_DIR") or ".omp") / "agent"
+    ext_candidate = agent_dir / "extensions" / ANTIGRAVITY_ACP_PROVIDER
+    try:
+        ext_dir = ext_candidate.resolve(strict=True)
+    except OSError as error:
+        raise SubmissionError(
+            "host OMP is missing the antigravity-acp-provider extension"
+        ) from error
+    if not ext_dir.is_dir():
+        raise SubmissionError(
+            "host antigravity-acp-provider extension path is not a directory"
+        )
+
+    gemini_home = os.environ.get("GEMINI_HOME", "").strip()
+    gemini_base = Path(gemini_home).expanduser() if gemini_home else Path.home() / ".gemini"
+    acp_dir = gemini_base / "antigravity-acp"
+    token_path = None
+    for filename in ("antigravity-oauth-token", "acp_token.json"):
+        candidate = acp_dir / filename
+        if not candidate.is_file():
+            continue
+        try:
+            stored = json.loads(candidate.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, ValueError):
+            continue
+        if not isinstance(stored, dict):
+            continue
+        if filename == "antigravity-oauth-token":
+            inner = stored.get("token")
+            refresh = inner.get("refresh_token") if isinstance(inner, dict) else None
+        else:
+            refresh = stored.get("refresh_token")
+        if isinstance(refresh, str) and refresh.strip():
+            token_path = candidate
+            break
+    if token_path is None:
+        raise SubmissionError(
+            "no usable Antigravity ACP OAuth credential in host ~/.gemini/antigravity-acp"
+        )
+
+    state_dir = agent_dir / ANTIGRAVITY_ACP_PROVIDER
+    config_path = state_dir / "config.json"
+    models_cache_path = state_dir / "models-cache.json"
+    return {
+        "ext_dir": ext_dir,
+        "token_path": token_path,
+        "config_path": config_path.resolve() if config_path.is_file() else None,
+        "models_cache_path": models_cache_path.resolve() if models_cache_path.is_file() else None,
+    }
+
+
+def stage_antigravity_acp(run, role_name, assets):
+    agent_dir = run / "home/.omp/profiles" / role_name / "agent"
+    ext_dest = agent_dir / "extensions" / ANTIGRAVITY_ACP_PROVIDER
+    ext_dest.parent.mkdir(parents=True, exist_ok=True)
+    if not ext_dest.exists() and not ext_dest.is_symlink():
+        ext_dest.symlink_to(assets["ext_dir"])
+
+    state_dest = agent_dir / ANTIGRAVITY_ACP_PROVIDER
+    state_dest.mkdir(parents=True, exist_ok=True)
+    if assets["config_path"] is not None:
+        shutil.copyfile(assets["config_path"], state_dest / "config.json")
+    if assets["models_cache_path"] is not None:
+        shutil.copyfile(assets["models_cache_path"], state_dest / "models-cache.json")
+
+    acp_dest = run / "home/.gemini/antigravity-acp"
+    acp_dest.mkdir(parents=True, mode=0o700, exist_ok=True)
+    token_dest = acp_dest / assets["token_path"].name
+    if not token_dest.exists():
+        fd = os.open(token_dest, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        try:
+            with os.fdopen(fd, "wb") as dst, assets["token_path"].open("rb") as src:
+                shutil.copyfileobj(src, dst)
+        except BaseException:
+            token_dest.unlink(missing_ok=True)
+            raise
+
+
+def role_payload(roles, run):
     omp = shutil.which("omp")
     cache = {}
     fallback = None
+    acp_assets = None
     result = {}
     try:
         for name, role in roles.items():
             env = {}
             for provider, (model, variables) in role.providers.items():
+                if provider == ANTIGRAVITY_ACP_PROVIDER and not variables:
+                    try:
+                        if acp_assets is None:
+                            acp_assets = host_antigravity_acp_assets()
+                        stage_antigravity_acp(run, name, acp_assets)
+                    except SubmissionError as error:
+                        raise SubmissionError(f"{name} {model}: {error}") from None
+                    env["AGY_ACP_FORCE_FILE_STORAGE"] = "1"
+                    continue
                 if provider not in cache:
                     try:
                         token = host_token(omp, provider) if omp else None
@@ -172,7 +266,6 @@ def role_payload(roles):
         cache.clear()
         if fallback is not None:
             fallback.clear()
-
 
 def shell_derivation(tree):
     system = json.loads(
@@ -320,7 +413,7 @@ def submit(args):
                     "commit": commit,
                     "branch": args.branch,
                     "drv": drv,
-                    "roles": role_payload(roles),
+                    "roles": role_payload(roles, run),
                     "policy": policy,
                     "observe": not args.no_observe,
                 },

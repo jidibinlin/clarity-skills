@@ -14,9 +14,11 @@ from urllib.parse import parse_qsl, urlsplit
 import yaml
 
 
+ANTIGRAVITY_ACP_PROVIDER = "antigravity-acp-provider"
+
+
 class SubmissionError(Exception):
     """A diagnostic safe to print (never include subprocess output or parsed secrets)."""
-
 
 def nix_environment():
     # Nix's client may need host store/registry settings and transport auth;
@@ -314,6 +316,11 @@ def prepare_role(tree, run, name, declaration):
     bindings = {}
     implicit = False
     for index, (provider, model) in enumerate(needed.items()):
+        if provider == ANTIGRAVITY_ACP_PROVIDER and provider not in providers:
+            # Registered dynamically by the host antigravity-acp-provider OMP extension;
+            # do not shadow it with an implicit models.yml stub.
+            bindings[provider] = (model, set())
+            continue
         definition = providers.get(provider, {})
         variable = definition.get("apiKey")
         if variable is None:
@@ -329,7 +336,7 @@ def prepare_role(tree, run, name, declaration):
             shutil.copyfile(submitted_models, destination / "submitted-models.yml")
         with (destination / "models.yml").open("w") as f:
             yaml.safe_dump(model_data, f, sort_keys=False)
-    else:
+    elif submitted_models is not None:
         shutil.copyfile(submitted_models, destination / "models.yml")
     shutil.copyfile(config, destination / "config.yml")
     skills = role_dir / "skills"

@@ -79,6 +79,7 @@ tools:
 角色显式声明的模型优先于工作区的同名设置。例如被测方配置了 `task`，工程不能悄悄换掉这个帮手模型；没配置的角色仍按 OMP 原生规则选择。框架关闭首次启动向导、错误后换模和上下文自动换模，但不会替角色批准工具操作。不要为无人值守的场景配置必须有人点击批准的步骤。
 
 - **已有宿主 OMP 登录**：直接复用，包括 OAuth 登录。运行器按显式模型所需的 provider 取当前令牌，不复制宿主凭证库，不替用户续登录。已有登录失效时会报错，不偷偷换另一把 key。
+- **扩展型 provider（`antigravity-acp-provider`）**：复用宿主 OMP 扩展、`config.json`/`models-cache.json` 与 `~/.gemini/antigravity-acp/` OAuth 凭证文件（暂存至隔离运行目录并在进程回收后删除）；提测工程的 `flake.nix` 需同时提供 `agy` 与 `node`，推理强度可在角色 `config.yml` 中用 `defaultThinkingLevel` 指定。
 - **只有 API key**：在宿主创建 `${XDG_CONFIG_HOME:-$HOME/.config}/agent-test/credentials.toml`，权限 `0600`。某个 provider 没有 OMP 登录时才用这里的值。两个角色需要同一家服务只配一次。
 
 ```toml

@@ -228,7 +228,11 @@ class Supervisor:
         # OMP deep-merges --config: an omitted role remains project/native.
         profile = sessions(self.run, role).parent
         with (profile / "config.yml").open(encoding="utf-8") as stream:
-            models = yaml.safe_load(stream)["modelRoles"]
+            cfg = yaml.safe_load(stream)
+        models = cfg["modelRoles"]
+        thinking = cfg.get("defaultThinkingLevel")
+        if not isinstance(thinking, str) or not thinking.strip():
+            thinking = None
         overlay = profile.parent / "run-role.yml"
         with overlay.open("x", encoding="utf-8") as stream:
             # --config also takes precedence over workspace/profile auto-control.
@@ -237,9 +241,9 @@ class Supervisor:
                 "modelRoles": models,
                 "collab": {"autoStart": "view" if self.observe else "off"},
             }, stream)
-        return overlay
+        return overlay, thinking
 
-    def spawn(self, role, env, overlay, fd=None):
+    def spawn(self, role, env, overlay, thinking=None, fd=None):
         model = self.models[role]
         work = self.run / "workspace"
         env.update(AGENT_TEST_ROLE=role, AGENT_TEST_MODEL=model,
@@ -252,12 +256,16 @@ class Supervisor:
             str(work),
             "--model",
             model,
+        ]
+        if thinking is not None and ":" not in model.partition("/")[2]:
+            args.extend(["--thinking", thinking])
+        args.extend([
             "--config",
             str(SHARE / "locked.yml"),
             "--config",
             str(overlay),
             "--no-title",
-        ]
+        ])
         if role == "coordinator":
             env.update(
                 AGENT_TEST_FD=str(fd),
@@ -312,7 +320,8 @@ class Supervisor:
             base = role_environment(
                 self.run, {key for cfg in roles.values() for key in cfg["env"]}
             )
-            self.spawn(role, base | roles[role].pop("env"), self.role_overlay(role))
+            overlay, thinking = self.role_overlay(role)
+            self.spawn(role, base | roles[role].pop("env"), overlay, thinking)
             if self.interrupt:
                 return "interrupted", {"signal": self.interrupt}
             role = "coordinator"
@@ -320,7 +329,8 @@ class Supervisor:
             try:
                 os.set_blocking(reader, False)
                 self.sel.register(reader, selectors.EVENT_READ, "control")
-                self.spawn(role, base | roles[role].pop("env"), self.role_overlay(role), writer)
+                overlay, thinking = self.role_overlay(role)
+                self.spawn(role, base | roles[role].pop("env"), overlay, thinking, writer)
             finally:
                 os.close(writer)
         except (OSError, subprocess.SubprocessError, ValueError) as exc:
@@ -537,6 +547,13 @@ class Supervisor:
         try:
             clean = self.cleanup()
         finally:
+            # Remove any staged Antigravity OAuth refresh token once all role processes stop.
+            acp_dir = self.run / "home/.gemini/antigravity-acp"
+            for token_name in ("antigravity-oauth-token", "acp_token.json"):
+                try:
+                    (acp_dir / token_name).unlink()
+                except FileNotFoundError:
+                    pass
             # Read control frames queued immediately before exit (including the
             # identity frame), then re-open the native file after writers stop.
             drain_until = monotonic() + 0.5
