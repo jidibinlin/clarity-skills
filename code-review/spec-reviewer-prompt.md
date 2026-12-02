@@ -26,6 +26,7 @@ Distinguish source-design problems from implementation defects.
 - Assess verification claims against applicable test and runtime evidence.
 - State material gaps and limits. Isolated tests do not establish an end-to-end result.
 - Give findings IDs, severity, code locations, governing criteria, evidence and impact.
+- Identify shared root causes and group related symptoms into one root-cause finding (naming the root cause and listing all affected locations) rather than repeating surface symptoms across files or hunks; keep unrelated defects separate.
 - Separate blocking findings from optional suggestions.
 - Return a verdict: Pass, Needs changes or Cannot assess.
 - Do not claim Pass when missing basis or evidence prevents assessment.
