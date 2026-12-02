@@ -31,7 +31,7 @@ Create only what the chosen route needs.
 
 A later change uses its own work folder and links the affected specifications.
 
-A technical scope may use linked `technical/<group>.md` parts when groups need separate writing responsibility. These and the coordinating `technical.md` form one canonical model; parts are named by design scope, not agent identity.
+A technical scope may use linked `technical/<group>.md` parts when it spans multiple groups or needs separate writing responsibility. These and the coordinating `technical.md` form one canonical model; parts are named by design scope, not agent identity.
 
 ## File responsibilities
 

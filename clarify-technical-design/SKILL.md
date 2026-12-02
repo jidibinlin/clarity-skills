@@ -143,7 +143,7 @@ During clarification, use the applicable sections of
 ## Document organization
 
 Use one `technical.md` for simple scopes.
-Use linked `technical/<group>.md` parts when groups need separate writers.
+Use linked `technical/<group>.md` parts when a design spans multiple groups or needs separate writers.
 These files form one model. Name parts by design scope, not agent identity.
 
 For a split model, workspace file responsibilities are:
