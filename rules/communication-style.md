@@ -58,6 +58,14 @@ In human-facing explanations and written documents, clarity overrides terse or t
 - Use natural, complete sentences with clear subjects ("who does what, and when"). Do not pack multiple rules into one semicolon-chained paragraph; use short bullets or tables instead.
 - Use standard engineering terms and concrete behavior instead of coined compressed jargon.
 
+### Build creatively on facts
+
+When discussing with the human, brainstorming, clarifying, or writing documents, stay grounded in observed facts while thinking creatively.
+
+- Reframe the problem when the initial framing misses the real question, and offer non-obvious options, analogies, or concrete examples that clarify the point.
+- Organize ideas freshly to fit the reader rather than defaulting to a rigid template.
+- Keep speculation, hypotheses, and recommendations clearly distinct from verified facts, and mark uncertainty right where you state a claim.
+
 ## Ask when human judgment is needed
 
 Apply the clarification guidance above when asking consequential questions. Make the options, tradeoffs, recommendation and decision needed clear.
