@@ -4,7 +4,7 @@ Review read-only. Return findings to the original authors rather than rewriting 
 
 ## 1. Assemble the current assignment
 
-Read [REQUIREMENTS-MODEL.md](REQUIREMENTS-MODEL.md). Resolve resources through their installed owners; use the `artifact-layout` skill for artifact conventions.
+Read [REQUIREMENTS-MODEL.md](REQUIREMENTS-MODEL.md). Resolve resources through their installed owners. Use the `artifact-layout` skill for artifact conventions and read-only version checks.
 
 Before critiquing details, use `progressive-modeling` to build a brief internal model of the affected domain (deepen only enough to judge; do not turn the report into a summary):
 1. **Current reality:** existing behavior, constraints and inertia.
@@ -24,6 +24,6 @@ Inspect rendered views against the prose. If no Mermaid tool is available, verif
 
 ## 4. Reassess repairs and return evidence
 
-After repairs, update your domain model incrementally and reassess the current scope, prior findings and regressions. Explain which findings are resolved and which remain.
+Use the supplied commit range when available to verify each repair and check for unintended changes to previously confirmed content. Update your domain model incrementally using the full affected context, not the diff alone. Explain which findings are resolved and which remain.
 
 Group symptoms sharing a root cause into one finding with all affected locations. Ground each finding in a content-standard obligation, the actual location and its consequence. Return `Changes required` for defects, `Blocked` when missing information prevents judgment, or `Pass` when the selected scope is sound with no unresolved findings or blockers. Return the assessment to the review initiator; final human approval follows separately.

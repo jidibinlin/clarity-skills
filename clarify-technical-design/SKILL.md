@@ -162,11 +162,11 @@ Local parts supply concrete detail and canonical references, without repeating g
 
 ## Write confirmed model content
 
-Read `artifact-layout` before creating or writing workspace files.
+Read `artifact-layout` and follow **Record a confirmed write** for all workspace files, including roadmap updates and review repairs. Record all changes covered by one confirmation together.
 
 Keep unconfirmed proposals in the conversation, not model files.
 
-Before writing, show the exact confirmed content and its destination to the human.
+Show the exact content and destination and obtain human confirmation before writing.
 
 Write only confirmed content into canonical sections. Preserve its concrete diagrams, tables, declarations and essential rationale; do not replace them with summaries.
 
@@ -176,14 +176,10 @@ Reconcile affected decisions and references while preserving unaffected confirme
 
 The leader organizes this whole-model stage and repairs findings across the complete model.
 
+- Before submitting a versioned model, verify that all model files in scope are committed and include the current commit ID in the handoff.
 - Submit the complete model, including all linked parts, sources and evidence to an independent reviewer. Pass [reviewer-prompt.md](reviewer-prompt.md) as a prompt reference for the reviewer to read directly; the leader does not need to read it.
-- The same reviewer reassesses after repairs.
+- Follow [Write confirmed model content](#write-confirmed-model-content) for repairs. Ask the original reviewer if feedback is unclear. Return the complete repaired model to the same reviewer with the previous and current review commit IDs for versioned work. If the first review predates version control, see **Inspect versions during review** in `artifact-layout`.
 - Obtain final human approval after Pass.
-
-Ask the original reviewer if feedback is unclear.
-
-Changed content still requires human confirmation before writing.
-The same reviewer reassesses the affected complete model before final approval.
 
 ## Return and stop
 

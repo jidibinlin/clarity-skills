@@ -105,7 +105,7 @@ Revisit the macro requirements model when group clarification changes the overal
 
 ## Write confirmed model content
 
-Read `artifact-layout` before creating or writing workspace files.
+Read `artifact-layout` and follow **Record a confirmed write** for all workspace files, including `issue.md` and review repairs. Record all changes covered by one confirmation together.
 
 Integrate confirmed overviews and groups as clarification progresses.
 
@@ -118,8 +118,9 @@ Keep unconfirmed proposals in conversation, not candidate files.
 
 ## Final review
 
+- Before submitting a versioned model, verify that all model files in scope are committed and include the current commit ID in the handoff.
 - Submit the complete current model, its sources and confirmation evidence to an independent review subagent. Pass [reviewer-prompt.md](reviewer-prompt.md) as a prompt reference for the reviewer to read directly; the caller does not need to read it.
-- The original author repairs findings. Ask the original reviewer if findings are unclear. The same reviewer reassesses.
+- The original author repairs findings. Ask the original reviewer if findings are unclear. Return the complete repaired model to the same reviewer with the previous and current review commit IDs for versioned work. If the first review predates version control, see **Inspect versions during review** in `artifact-layout`.
 - Obtain final human approval after Pass.
 
 ## Return and stop

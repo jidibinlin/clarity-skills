@@ -23,7 +23,7 @@ For a split model, the leader writes `issue.md` and `technical.md`.
    Mark coordination points and the group designs required at each point.
 
    Confirm the macro direction and roadmap with the human.
-   Write the confirmed roadmap into the workspace's `issue.md`.
+   Follow **[Write confirmed model content](SKILL.md#write-confirmed-model-content)** for the roadmap in `issue.md`.
 
 2. **Assign groups along the roadmap.**
    At the human's request, design a ready group in the current session or assign it to a designer.
@@ -52,9 +52,9 @@ For a split model, the leader writes `issue.md` and `technical.md`.
    Take over revisions to the affected model files.
    Those designers stop writing them.
    Follow **[Write confirmed model content](SKILL.md#write-confirmed-model-content)** without routing changes back through designers.
+   Include any roadmap changes in the coordinated confirmation and update `issue.md` in the same write.
 
    Identify which downstream groups are ready for further alignment.
-   If dependencies change, confirm the revised roadmap with the human and update `issue.md`.
 
 4. **Complete the whole-model review.**
    Run **[Final review](SKILL.md#final-review)**, obtain final human approval, then **[Return and stop](SKILL.md#return-and-stop)**.

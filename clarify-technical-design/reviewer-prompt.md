@@ -4,7 +4,7 @@ Review independently and read-only. The leader owns whole-model repairs; remain 
 
 ## Establish the review basis
 
-Read [TECHNICAL-MODEL.md](TECHNICAL-MODEL.md). Resolve resources through their registered owners; import standards without invoking author workflows. Use the `artifact-layout` skill for location/ownership questions.
+Read [TECHNICAL-MODEL.md](TECHNICAL-MODEL.md). Resolve resources through their registered owners; import standards without invoking author workflows. Use the `artifact-layout` skill for artifact location, ownership and read-only version checks.
 
 Before critiquing details, use `progressive-modeling` to build a brief internal model of the affected domain (deepen only enough to judge; do not turn the report into a summary):
 1. **Current reality:** the codebase's existing facts, architecture tone, direction and inertia.
@@ -26,4 +26,4 @@ Compare the definitions and flows presented for human confirmation with the curr
 
 Group symptoms sharing a root cause into one finding with all affected locations. Return your assessment with the reviewed scope, verdict, concrete findings, supporting locations and assessment limits. Use **Changes required** for defects, **Blocked** when necessary evidence is unavailable, and **Pass** when the current scope has no unresolved findings or blockers.
 
-After leader repairs, update your domain model incrementally and reassess the current design, prior findings and affected views. Explain finding dispositions; Pass enables final human approval, not automatic coding.
+After the leader repairs findings, use the supplied commit range when available to verify each fix and check for unintended changes to confirmed design. Update your domain model incrementally using the full affected design and views, not the diff alone. Explain which findings are resolved and which remain. Pass enables final human approval, not automatic coding.

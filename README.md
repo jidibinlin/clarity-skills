@@ -29,7 +29,7 @@ The original implementer uses `tdd` for initial behavior and behavioral repairs,
 - [tdd](tdd/SKILL.md): the implementer's behavioral loop, including repair. [writing-good-tests.md](tdd/writing-good-tests.md) provides on-demand test-writing and mocking guidance, adapted from [Superpowers `bb92a77`](https://github.com/obra/superpowers/blob/bb92a77741419a4ab5f06e711a283343f1ada0c3/skills/test-driven-development/writing-good-tests.md) under its [MIT license](tdd/LICENSE.superpowers). [TESTING.md](tdd/TESTING.md) supplies shared test-quality criteria.
 - [code-review](code-review/SKILL.md): Spec and Standards review criteria and independent subagent dispatch. Returns separate reports; `implement` owns repairs and re-review with the same reviewers, asking for clarification when needed.
   Adapted from [Matt Pocock v1.3.1](https://github.com/mattpocock/skills/blob/v1.3.1/skills/engineering/code-review/SKILL.md) under its [MIT license](code-review/LICENSE.mattpocock).
-- [artifact-layout](artifact-layout/SKILL.md): private directories and file responsibilities.
+- [artifact-layout](artifact-layout/SKILL.md): private workspace layout, file responsibilities and local Git history.
 - [collaboration-guidance](collaboration-guidance/SKILL.md): reusable factual scouts, scope and naming, preparation and consultation. Technical clarification owns its design coordination, writing and approval flow.
 
 Keep guidance focused on this workflow's choices, not exhaustive policies or generic engineering instruction. Assess the complete reading path: moving restrictions into referenced files is not simplification.
@@ -98,6 +98,6 @@ The plugins preserve existing system blocks. A build-time source fingerprint pre
 
 ## Private artifacts and decisions
 
-Use the locally excluded `.scratch/<work-slug>/` layout. `issue.md` defines and links the work; models hold the current specification.
+Use the locally excluded `.scratch/<work-slug>/` layout. Each work folder keeps its own local Git history of confirmed writes, with no remote. See [artifact-layout](artifact-layout/SKILL.md) for how the history stays separate from the project. `issue.md` defines and links the work; models hold the current specification.
 
 Show specification changes and obtain confirmation before writing them. Authorized implementation proceeds autonomously within the approved design. Preserve the original implementer/reviewer pair through repairs and obtain final human approval or acceptance for the stage result. These approvals do not authorize publication of private artifacts.
