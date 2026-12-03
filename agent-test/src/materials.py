@@ -339,6 +339,12 @@ def prepare_role(tree, run, name, declaration):
     elif submitted_models is not None:
         shutil.copyfile(submitted_models, destination / "models.yml")
     shutil.copyfile(config, destination / "config.yml")
+    personality = role_dir / "PERSONALITY.md"
+    if personality.exists() or personality.is_symlink():
+        personality = material(
+            tree, str(relative / "PERSONALITY.md"), f"{name} PERSONALITY.md"
+        )
+        shutil.copyfile(personality, destination / "PERSONALITY.md")
     skills = role_dir / "skills"
     if skills.exists() or skills.is_symlink():
         skills = material(
