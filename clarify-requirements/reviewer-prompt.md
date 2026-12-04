@@ -20,7 +20,7 @@ Check **Authorization and evidence validity** against the supplied confirmations
 
 Review direction first, details second. First judge whether the problem framing, scope, compatibility stance and macro flow are sound—a wrong direction is a major defect. Then trace domain flows, rules and local acceptance through normal and failure cases to verify they support that direction. Keep judgments proportionate; do not nitpick minor wording. Follow source references where decisions depend on them.
 
-Inspect rendered views against the prose. If no Mermaid tool is available, verify source syntax and semantics and report the limit; this does not block `Pass`.
+Inspect views against the prose and `diagramming`.
 
 ## 4. Reassess repairs and return evidence
 

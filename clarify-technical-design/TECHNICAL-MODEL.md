@@ -2,7 +2,7 @@
 
 Use these criteria to author and review the technical model.
 
-- The consuming skill supplies the working method; `artifact-layout` supplies artifact locations and ownership.
+- The consuming skill supplies the working method; `artifact-layout` supplies artifact locations and ownership; `diagramming` supplies diagramming conventions.
 - Resolve this resource through the registered `clarify-technical-design` owner.
 - Selective imports include named sections and their subsections, not the owner's workflow.
 

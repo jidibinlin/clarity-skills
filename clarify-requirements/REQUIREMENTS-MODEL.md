@@ -24,9 +24,9 @@ Background and rationale are proportionate to what the reader needs to understan
 
 ## Mermaid views and evidence
 
-Mermaid views explain material flows, relationships and scope. They agree with the prose, distinguish changed and preserved behavior, and make external responsibilities clear. Branches and arrows have understandable meanings; normal and exceptional paths reflect the actual rules.
+Mermaid views explain material flows, relationships and scope. They agree with the prose, distinguish changed and preserved behavior, make external responsibilities clear, and reflect actual rules across normal and exceptional paths.
 
-Required views have rendered visual-inspection evidence when an agent-provided Mermaid tool is available; otherwise, source-level syntax/semantic checks and a noted tool limit suffice. Readable, semantically accurate diagrams matter, not merely valid syntax.
+`diagramming` owns diagramming conventions and verification; preserve verification evidence alongside the model.
 
 ## Authorization and evidence validity
 

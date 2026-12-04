@@ -54,6 +54,6 @@ Deepen the model as needed to answer the current question or support the require
 
 ## Maintain model coherence
 
-Use Mermaid diagrams where they help clarify the model. Combine them with text or other representations as needed.
+Use the registered `diagramming` skill where diagrams help clarify the model. Combine them with text or other representations as needed.
 
 Keep representations across levels connected and consistent. The macro model should explain the concrete situations under analysis.

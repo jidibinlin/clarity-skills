@@ -34,22 +34,9 @@ Do not leave essential context for them to uncover through repeated questions.
 
 ### Explain with diagrams first
 
-When a subject has structure, relationships, flow, sequence, state or other visual organization, prefer a diagram as the primary explanation. Use prose to provide context, rationale, implications and details that the diagram cannot convey.
+When a subject has structure, relationships, flow, sequence, state or other visual organization, prefer a diagram as the primary explanation. Use tables to compare alternatives, and use prose for context, rationale, implications and details that a diagram cannot carry.
 
-Use Mermaid for these diagrams where it can express the required view. Use tables to compare alternatives.
-
-| What to explain | Suggested view |
-| --- | --- |
-| Steps, conditions and branches | Mermaid `flowchart` |
-| Call order, messages and asynchronous interaction | Mermaid `sequenceDiagram` |
-| Lifecycles and state transitions | Mermaid `stateDiagram-v2` |
-| Types, inheritance and composition | Mermaid `classDiagram` |
-| Entity relationships and cardinality | Mermaid `erDiagram` |
-| System structure, layers and topology | Mermaid `block-beta`; `flowchart` for simple node connections |
-| Cloud services, resources and deployment groups | Mermaid `architecture-beta` |
-| Benefits, costs and constraints | Comparison table |
-
-Prefer the agent-provided Mermaid tool to render and validate diagrams. If unavailable, report the limit rather than looking for Chrome or a separate Mermaid MCP. Explain the key implications alongside the diagram.
+Read and follow the registered `diagramming` skill before authoring or updating diagrams.
 
 ### Write plainly
 
