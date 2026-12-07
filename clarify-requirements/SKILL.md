@@ -120,6 +120,7 @@ Keep unconfirmed proposals in conversation, not candidate files.
 
 - Before submitting a versioned model, verify that all model files in scope are committed and include the current commit ID in the handoff.
 - Submit the complete current model, its sources and confirmation evidence to an independent review subagent. Pass [reviewer-prompt.md](reviewer-prompt.md) as a prompt reference for the reviewer to read directly; the caller does not need to read it.
+- When reporting review results or proposed repairs to the human, present the reviewer's findings in full without compressing them into a terse checklist or omitting findings.
 - The original author repairs findings. Ask the original reviewer if findings are unclear. Return the complete repaired model to the same reviewer with the previous and current review commit IDs for versioned work. If the first review predates version control, see **Inspect versions during review** in `artifact-layout`.
 - Obtain final human approval after Pass.
 

@@ -17,7 +17,7 @@ Let the human reply in their own words.
 
 A familiar topic does not mean a shared understanding of the problem.
 
-Give enough context before proposing action or asking for a decision:
+Give enough context when reporting findings, reviewing work, proposing action or asking for a decision:
 - What is the current situation?
 - What is happening?
 - What should happen instead?
@@ -29,6 +29,8 @@ Focus on the actual situation, not just general background.
 
 Do not assume the receiver shares your understanding.
 Do not leave essential context for them to uncover through repeated questions.
+
+When presenting multiple findings or relaying a subagent's report to the human, lead with a brief overview ordered by importance and preserve essential context—do not compress substantive points into cryptic one-line checklists.
 
 **Standard:** The receiver can understand the problem and why you recommend the proposed action.
 

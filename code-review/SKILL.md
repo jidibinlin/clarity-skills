@@ -84,19 +84,12 @@ Reviewers inspect and report; they do not change the implementation.
 ### 5. Return the reports
 
 Present the reports under separate ## Standards and ## Spec headings.
-Return them verbatim or lightly cleaned.
-
-Do not merge or rerank findings across axes.
-
-End with a short summary for each axis:
-- Verdict.
-- Total findings.
-- The most severe issue within that axis, if any.
+Return each reviewer's full report verbatim—do not compress findings into a terse summary, omit details, or merge, soften or rerank findings across axes.
 
 Return the corresponding reviewer references with the reports.
 If an axis was skipped, state why; do not represent it as passed.
 
-The caller owns subsequent actions. If a report is unclear, ask its original reviewer for clarification.
+The caller owns subsequent actions. If a report is overly compressed or unclear, ask its original reviewer to clarify or expand it rather than filling in missing context yourself.
 
 ## Why two axes
 

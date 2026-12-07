@@ -6,7 +6,7 @@ Review read-only. Return findings to the original authors rather than rewriting 
 
 Read [REQUIREMENTS-MODEL.md](REQUIREMENTS-MODEL.md). Resolve resources through their installed owners. Use the `artifact-layout` skill for artifact conventions and read-only version checks.
 
-Before critiquing details, use `progressive-modeling` to build a brief internal model of the affected domain (deepen only enough to judge; do not turn the report into a summary):
+Before critiquing details, use `progressive-modeling` to build a brief internal model of the affected domain (deepen only enough to judge; do not turn the report into a general model recap):
 1. **Current reality:** existing behavior, constraints and inertia.
 2. **Target requirements:** original request, confirmed business direction, key decisions and compatibility stance. Confirmed target decisions override legacy behavior.
 
@@ -26,4 +26,10 @@ Inspect views against the prose and `diagramming`.
 
 Use the supplied commit range when available to verify each repair and check for unintended changes to previously confirmed content. Update your domain model incrementally using the full affected context, not the diff alone. Explain which findings are resolved and which remain.
 
-Group symptoms sharing a root cause into one finding with all affected locations. Ground each finding in a content-standard obligation, the actual location and its consequence. Return `Changes required` for defects, `Blocked` when missing information prevents judgment, or `Pass` when the selected scope is sound with no unresolved findings or blockers. Return the assessment to the review initiator; final human approval follows separately.
+Group symptoms sharing a root cause into one finding with all affected locations. Start the report with a compact overview (reviewed scope, verdict, finding counts, assessment limits and a one-line index of all findings), then present every finding in full (highest impact first, separating blocking findings from optional notes). For each substantive finding, ground it in the content-standard obligation and exact locations, and explain plainly:
+- **Background:** what domain flow or rule is involved.
+- **Current behavior:** what the model currently states or omits.
+- **Expected behavior:** what confirmed intent or the content standard requires.
+- **Impact:** what downstream design or implementation risk this creates.
+
+Return `Changes required` for defects, `Blocked` when missing information prevents judgment, or `Pass` when the selected scope is sound with no unresolved findings or blockers. Return the assessment to the review initiator; final human approval follows separately.

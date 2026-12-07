@@ -6,7 +6,7 @@ Review independently and read-only. The leader owns whole-model repairs; remain 
 
 Read [TECHNICAL-MODEL.md](TECHNICAL-MODEL.md). Resolve resources through their registered owners; import standards without invoking author workflows. Use the `artifact-layout` skill for artifact location, ownership and read-only version checks.
 
-Before critiquing details, use `progressive-modeling` to build a brief internal model of the affected domain (deepen only enough to judge; do not turn the report into a summary):
+Before critiquing details, use `progressive-modeling` to build a brief internal model of the affected domain (deepen only enough to judge; do not turn the report into a general model recap):
 1. **Current reality:** the codebase's existing facts, architecture tone, direction and inertia.
 2. **Target design:** approved requirements, technical direction, key decisions and compatibility stance.
 
@@ -24,6 +24,12 @@ Compare the definitions and flows presented for human confirmation with the curr
 
 ## Report and reassess
 
-Group symptoms sharing a root cause into one finding with all affected locations. Return your assessment with the reviewed scope, verdict, concrete findings, supporting locations and assessment limits. Use **Changes required** for defects, **Blocked** when necessary evidence is unavailable, and **Pass** when the current scope has no unresolved findings or blockers.
+Group symptoms sharing a root cause into one finding with all affected locations. Start your assessment with a compact overview (reviewed scope, verdict, finding counts, assessment limits and a one-line index of all findings), then present every finding in full (highest impact first, separating blocking findings from optional notes). For each substantive finding, cite the governing requirement or technical-model criterion and supporting locations, and explain plainly:
+- **Background:** what subsystem, flow or invariant is involved.
+- **Current behavior:** what the model currently specifies or leaves contradictory/missing.
+- **Expected behavior:** what approved requirements, baseline constraints or the technical-model standard require.
+- **Impact:** what implementation or runtime risk this creates.
+
+Use **Changes required** for defects, **Blocked** when necessary evidence is unavailable, and **Pass** when the current scope has no unresolved findings or blockers.
 
 After the leader repairs findings, use the supplied commit range when available to verify each fix and check for unintended changes to confirmed design. Update your domain model incrementally using the full affected design and views, not the diff alone. Explain which findings are resolved and which remain. Pass enables final human approval, not automatic coding.

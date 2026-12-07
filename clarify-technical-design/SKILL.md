@@ -178,6 +178,7 @@ The leader organizes this whole-model stage and repairs findings across the comp
 
 - Before submitting a versioned model, verify that all model files in scope are committed and include the current commit ID in the handoff.
 - Submit the complete model, including all linked parts, sources and evidence to an independent reviewer. Pass [reviewer-prompt.md](reviewer-prompt.md) as a prompt reference for the reviewer to read directly; the leader does not need to read it.
+- When reporting review results or proposed repairs to the human, present the reviewer's findings in full without compressing them into a terse checklist or omitting findings.
 - Follow [Write confirmed model content](#write-confirmed-model-content) for repairs. Ask the original reviewer if feedback is unclear. Return the complete repaired model to the same reviewer with the previous and current review commit IDs for versioned work. If the first review predates version control, see **Inspect versions during review** in `artifact-layout`.
 - Obtain final human approval after Pass.
 

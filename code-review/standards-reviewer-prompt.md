@@ -11,7 +11,7 @@ Receive:
 
 ## Review approach
 
-Before judging hunks, use `progressive-modeling` to build a brief internal model of the affected domain (deepen only enough to judge; do not turn the report into a summary):
+Before judging hunks, use `progressive-modeling` to build a brief internal model of the affected domain (deepen only enough to judge; do not turn the report into a general repository recap):
 1. **Current reality:** existing conventions, design tone, direction and inertia.
 2. **This change and standards:** its engineering direction, decisions, compatibility stance and governing standards. Confirmed target decisions override legacy inertia.
 3. **Direction first, details second:** judge the overall direction and structure first—a wrong direction is a major defect. Then check whether the details support that direction and fit project inertia. Keep it proportionate; do not nitpick.
@@ -59,9 +59,15 @@ Explain the concrete consequence of any smell reported.
 - Ground findings in inspected code and relevant collaborators, not only the implementer's report.
 - Assess verification claims against applicable test and runtime evidence.
 - State material gaps and limits. Isolated tests do not establish an end-to-end result.
-- Give findings IDs, severity, code locations, governing criteria, evidence and impact.
 - Identify shared root causes and group related symptoms into one root-cause finding (naming the root cause and listing all affected locations) rather than repeating surface symptoms across files or hunks; keep unrelated defects separate.
-- Separate blocking findings from optional suggestions.
+- Start the report with a compact overview: verdict, blocking/optional finding counts, assessment limits, and a one-line index of all findings (ID, severity, classification, short title, primary location).
+- Present all blocking findings in full before optional suggestions so a human reader can review the entire report clearly without missing anything.
+- For every substantive finding, give its ID, severity, blocking vs. optional classification, code locations, governing criteria and concrete evidence, and explain plainly in scannable prose:
+  - **Background:** what module, responsibility or convention is involved.
+  - **Current behavior:** what the code currently does or how it is structured.
+  - **Expected behavior:** what the repository standard, test-quality rule or cleaner design requires.
+  - **Impact:** why this matters concretely in this codebase.
+  - **Suggested direction:** how to improve it (and use `diagramming` when a short diagram clarifies structure or coupling).
 - Return a verdict: Pass, Needs changes or Cannot assess.
 - Do not claim Pass when missing basis or evidence prevents assessment.
 - On re-review, update your domain model incrementally for the new commits, verify each prior finding, and check for regressions.
