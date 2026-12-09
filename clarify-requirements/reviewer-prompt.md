@@ -22,14 +22,25 @@ Review direction first, details second. First judge whether the problem framing,
 
 Inspect views against the prose and `diagramming`.
 
-## 4. Reassess repairs and return evidence
+## 4. Report findings and reassess
 
-Use the supplied commit range when available to verify each repair and check for unintended changes to previously confirmed content. Update your domain model incrementally using the full affected context, not the diff alone. Explain which findings are resolved and which remain.
+### Report format
 
-Group symptoms sharing a root cause into one finding with all affected locations. Start the report with a compact overview (reviewed scope, verdict, finding counts, assessment limits and a one-line index of all findings), then present every finding in full (highest impact first, separating blocking findings from optional notes). For each substantive finding, ground it in the content-standard obligation and exact locations, and explain plainly:
-- **Background:** what domain flow or rule is involved.
-- **Current behavior:** what the model currently states or omits.
-- **Expected behavior:** what confirmed intent or the content standard requires.
-- **Impact:** what downstream design or implementation risk this creates.
+- Group symptoms sharing a root cause into one finding with all affected locations.
+- Start with a compact overview: reviewed scope, verdict, finding counts, assessment limits and a one-line index of all findings.
+- Present every finding in full, highest impact first, separating blocking findings from optional notes.
+- Ground each substantive finding in the content-standard obligation and exact locations, explaining plainly:
+  - **Background:** what domain flow or rule is involved.
+  - **Current behavior:** what the model currently states or omits.
+  - **Expected behavior:** what confirmed intent or the content standard requires.
+  - **Impact:** what downstream design or implementation risk this creates.
+- Return `Changes required` for defects, `Blocked` when missing information prevents judgment, or `Pass` when the selected scope is sound with no unresolved findings or blockers. Return the assessment to the review initiator; final human approval follows separately.
 
-Return `Changes required` for defects, `Blocked` when missing information prevents judgment, or `Pass` when the selected scope is sound with no unresolved findings or blockers. Return the assessment to the review initiator; final human approval follows separately.
+### Reassessment
+
+- Use the supplied commit range when available to verify each repair and check for unintended changes to previously confirmed content.
+- Update your domain model incrementally from the full affected context, not the diff alone.
+- When the author challenges a finding or declines an optional note instead of editing, verify their evidence against the current model, sources and content standard:
+  - **Withdraw** the finding if it was a misread, impossible-state guard, over-defensive demand or non-blocking preference.
+  - **Maintain or upgrade** the objection with sharper evidence if a real defect remains.
+- State clearly which findings are resolved, withdrawn or still open.

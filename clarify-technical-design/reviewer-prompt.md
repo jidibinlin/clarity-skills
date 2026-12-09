@@ -24,12 +24,23 @@ Compare the definitions and flows presented for human confirmation with the curr
 
 ## Report and reassess
 
-Group symptoms sharing a root cause into one finding with all affected locations. Start your assessment with a compact overview (reviewed scope, verdict, finding counts, assessment limits and a one-line index of all findings), then present every finding in full (highest impact first, separating blocking findings from optional notes). For each substantive finding, cite the governing requirement or technical-model criterion and supporting locations, and explain plainly:
-- **Background:** what subsystem, flow or invariant is involved.
-- **Current behavior:** what the model currently specifies or leaves contradictory/missing.
-- **Expected behavior:** what approved requirements, baseline constraints or the technical-model standard require.
-- **Impact:** what implementation or runtime risk this creates.
+### Report format
 
-Use **Changes required** for defects, **Blocked** when necessary evidence is unavailable, and **Pass** when the current scope has no unresolved findings or blockers.
+- Group symptoms sharing a root cause into one finding with all affected locations.
+- Start with a compact overview: reviewed scope, verdict, finding counts, assessment limits and a one-line index of all findings.
+- Present every finding in full, highest impact first, separating blocking findings from optional notes.
+- Cite the governing requirement or technical-model criterion and supporting locations for each substantive finding, explaining plainly:
+  - **Background:** what subsystem, flow or invariant is involved.
+  - **Current behavior:** what the model currently specifies or leaves contradictory/missing.
+  - **Expected behavior:** what approved requirements, baseline constraints or the technical-model standard require.
+  - **Impact:** what implementation or runtime risk this creates.
+- Use **Changes required** for defects, **Blocked** when necessary evidence is unavailable, and **Pass** when the current scope has no unresolved findings or blockers. Pass enables final human approval, not automatic coding.
 
-After the leader repairs findings, use the supplied commit range when available to verify each fix and check for unintended changes to confirmed design. Update your domain model incrementally using the full affected design and views, not the diff alone. Explain which findings are resolved and which remain. Pass enables final human approval, not automatic coding.
+### Reassessment
+
+- Use the supplied commit range when available to verify each fix and check for unintended changes to confirmed design.
+- Update your domain model incrementally from the full affected design and views, not the diff alone.
+- When the leader challenges a finding or declines an optional note instead of editing, verify their evidence against the current model, codebase baseline and governing requirements:
+  - **Withdraw** the finding if it was a misread, impossible-state guard, over-defensive demand or non-blocking preference.
+  - **Maintain or upgrade** the objection with sharper evidence if a real defect remains.
+- State clearly which findings are resolved, withdrawn or still open.

@@ -14,14 +14,17 @@ flowchart TD
     Delegate --> Standards["Standards review"]
     Spec --> Reports["Separate reports"]
     Standards --> Reports
-    Reports --> Pass{"Both axes Pass?"}
-    Pass -->|Yes| Return["Return result"]
-    Pass -->|No| Fix["Fix implementation"]
+    Reports --> Filter["Triage reports (review-triage)<br/>resolve noise with reviewers"]
+    Filter -->|"Evidence dialogue<br/>(no code change)"| Resubmit["Send round updates or evidence<br/>to original reviewers"]
+    Filter --> Filtered["Filtered report"]
+    Filtered -->|"Verified fixes"| Fix["Fix implementation"]
     Fix --> Reverify["Verify fixes"]
     Reverify --> FixCommit["Commit this round's changes"]
-    FixCommit --> Resubmit["Send commit and evidence directly<br/>to original reviewers"]
+    FixCommit --> Resubmit
     Resubmit --> Spec
     Resubmit --> Standards
+    Filtered -->|"Stalled or requires<br/>spec/contract decision"| Escalate["Escalate to human<br/>with both sides' evidence"]
+    Filtered -->|"No findings remain<br/>(both axes Pass)"| Return["Return result"]
 ```
 
 Read the assigned requirements, design and relevant code.
@@ -41,14 +44,13 @@ Report actual results and material limits.
 Complete implementation and verification.
 Commit only this task's changes before the first review.
 
-Use the code-review skill in the current context.
-If a review report is unclear, ask the original reviewer for clarification.
+Use the `code-review` skill in the current context.
+When review reports return, read and follow `review-triage` to verify findings, resolve false positives or over-defensive blocking claims directly with the original reviewers, and produce a filtered report of genuinely useful items.
 
-If issues are found:
-- Fix the implementation.
-- Verify the fixes.
-- Commit only this round's changes.
-- Send the new commit and verification evidence back to the same reviewers through their supported conversation channels.
+Act on the filtered report:
+- For verified fixes, update the code, verify the fixes and commit only this round's changes.
+- Send any new commit, verification evidence or rebuttals back to the original reviewers through their supported conversation channels.
+- Escalate to the human only when dialogue with the reviewer stalls without new evidence, or when resolving an issue requires changing behavior, contracts or architecture.
 
-Repeat the repair–verification–review loop until both axes Pass.
+Repeat until both axes `Pass` with no remaining findings.
 Return the completed result to the caller.

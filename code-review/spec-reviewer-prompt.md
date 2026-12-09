@@ -43,4 +43,11 @@ Distinguish source-design problems from implementation defects.
   - **Suggested direction:** how to resolve it (and use `diagramming` when a short diagram clarifies structure, flow or state).
 - Return a verdict: Pass, Needs changes or Cannot assess.
 - Do not claim Pass when missing basis or evidence prevents assessment.
-- On re-review, update your domain model incrementally for the new commits, verify each prior finding, and check for regressions.
+
+## Re-review
+
+- Update your domain model incrementally for any new commits, verify each prior finding and check for regressions.
+- When the implementer challenges a finding or declines an optional note instead of changing code, verify their evidence against the code, callers and governing spec:
+  - **Withdraw** the finding if it was a misread, impossible-state guard, over-defensive demand or non-blocking preference.
+  - **Maintain or upgrade** the objection with sharper evidence if a real defect remains.
+- State clearly which findings are resolved, withdrawn or still open.

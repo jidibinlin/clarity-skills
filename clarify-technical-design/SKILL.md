@@ -79,13 +79,17 @@ flowchart TD
     J --> K
     K -->|Scope complete| G["Leader arranges<br/>independent final review"]
 
-    G -->|Changes required| P["Leader prepares<br/>review repairs"]
-    P --> T["Human confirms<br/>repair content"]
-    T --> W["Leader repairs<br/>the affected model"]
+    G -->|"Findings returned"| P["Leader triages review (review-triage)<br/>resolves noise with reviewer"]
+    P -->|"Evidence dialogue<br/>(no model edit)"| G
+    P --> FR["Filtered report"]
+    FR -->|"Remaining findings"| T["Human reviews filtered report<br/>and decides repairs or resolution"]
+    T -->|"Edit model"| W["Leader repairs<br/>the affected model"]
     W --> G
-
-    G -->|Pass| N["Human approves<br/>the complete model"]
-    N -->|Changes requested| P
+    T -->|"No model edit"| N
+    FR -->|"No findings remain<br/>(Pass)"| N
+    G -->|"Pass, no findings"| N["Human approves<br/>the complete model"]
+    N -->|Changes requested| C2["Leader prepares<br/>requested changes"]
+    C2 --> T
     N -->|Approved| Z["Leader returns<br/>approved model; stop"]
 ```
 
@@ -178,9 +182,10 @@ The leader organizes this whole-model stage and repairs findings across the comp
 
 - Before submitting a versioned model, verify that all model files in scope are committed and include the current commit ID in the handoff.
 - Submit the complete model, including all linked parts, sources and evidence to an independent reviewer. Pass [reviewer-prompt.md](reviewer-prompt.md) as a prompt reference for the reviewer to read directly; the leader does not need to read it.
-- When reporting review results or proposed repairs to the human, present the reviewer's findings in full without compressing them into a terse checklist or omitting findings.
-- Follow [Write confirmed model content](#write-confirmed-model-content) for repairs. Ask the original reviewer if feedback is unclear. Return the complete repaired model to the same reviewer with the previous and current review commit IDs for versioned work. If the first review predates version control, see **Inspect versions during review** in `artifact-layout`.
-- Obtain final human approval after Pass.
+- When review results return, read and follow `review-triage` to verify findings, resolve false positives or over-defensive blocking claims directly with the original reviewer, and produce a filtered report of genuinely useful items.
+- When findings remain after filtering, present the filtered report in full (without compressing surviving findings into a terse checklist) alongside proposed repairs or decision options.
+- After human confirmation, follow [Write confirmed model content](#write-confirmed-model-content) for confirmed repairs and return the updated model to the same reviewer with the previous and current review commit IDs for versioned work. If the first review predates version control, see **Inspect versions during review** in `artifact-layout`.
+- Obtain final human approval once the review passes with no remaining findings, or after the human resolves any remaining contested findings without model edits.
 
 ## Return and stop
 
