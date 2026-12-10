@@ -178,7 +178,7 @@ Read `artifact-layout` and follow **Record a confirmed write** for all workspace
 
 Keep unconfirmed proposals in the conversation, not model files.
 
-Show the exact content and destination and obtain human confirmation before writing.
+Show the exact content and destination directly as rendered Markdown (not wrapped in an outer fenced code block) and obtain human confirmation before writing.
 
 Write only confirmed content into canonical sections. Preserve its concrete diagrams, tables, declarations and essential rationale; do not replace them with summaries.
 

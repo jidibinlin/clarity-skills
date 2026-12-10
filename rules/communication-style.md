@@ -40,6 +40,14 @@ When a subject has structure, relationships, flow, sequence, state or other visu
 
 Read and follow the registered `diagramming` skill before authoring or updating diagrams.
 
+### Render Markdown drafts directly
+
+When presenting Markdown document content or section drafts for human review, render them directly as normal Markdown in the response so headings, tables, Mermaid diagrams and inner code blocks display properly.
+
+- Do not wrap the document or section in an outer `markdown`, `diff`, `text` or untagged fenced code block.
+- Keep inner fenced code blocks (such as `mermaid` diagrams and target-language code) intact.
+- Name the target file outside the content (and the target section plus a brief summary of changes for partial updates), and frame the rendered draft with horizontal rules (`---`).
+
 ### Write plainly
 
 In human-facing explanations and written documents, clarity overrides terse or telegraphic brevity.

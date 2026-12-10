@@ -124,7 +124,7 @@ Read `artifact-layout` and follow **Record a confirmed write** for all workspace
 Integrate confirmed overviews and groups as clarification progresses.
 
 - Carry their diagrams, tables, scenarios, rules, acceptance criteria and essential explanations into the model. Do not replace them with prose summaries.
-- Show the exact content and destination in the main response. Obtain human confirmation before writing.
+- Show the exact content and destination in the main response directly as rendered Markdown (not wrapped in an outer fenced code block), and obtain human confirmation before writing.
 - Reconfirm changed content before writing; when a group triggers macro updates, affected views or cross-flow acceptance criteria, include them in the same confirmation prompt.
 - Integrate refinements into their owning sections and update affected views, rather than accumulating interview history.
 
