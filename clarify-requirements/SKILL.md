@@ -58,23 +58,32 @@ AI: Written using the confirmed version.
 
 ```mermaid
 flowchart TD
-    Input["Requirements materials"] --> Overview["Align requirements overview"]
-    Overview --> Group["Closed-loop requirements group"]
+    Input["Requirements materials"]:::work --> Overview["Align requirements overview"]:::work
+    Overview --> Group["Closed-loop requirements group"]:::work
     Group -->|"Overall understanding changes"| Overview
-    Group --> Confirm["Human confirms group<br/>and proposed content"]
-    Confirm --> Update["Update requirements model"]
+    Group --> Confirm["Human confirms group<br/>and proposed content"]:::human
+    Confirm --> Update["Update requirements model"]:::work
     Update -->|"More groups"| Group
-    Update -->|"Scope complete"| Review["Final independent review"]
-    Review -->|"Findings returned"| Filter["Triage review (review-triage)<br/>resolve noise with reviewer"]
-    Filter -->|"Evidence dialogue<br/>(no model edit)"| Review
-    Filter --> Filtered["Filtered report"]
-    Filtered -->|"Remaining findings"| Repair["Present filtered report<br/>and proposed repairs or options"]
-    Repair -->|"Edit model"| Confirm
+    Update -->|"Scope complete"| Dispatch["Dispatch independent reviewer<br/>(retain reviewer reference)"]:::review
+    Dispatch --> Review["Review result"]:::review
+    Continue["Continue same reviewer session<br/>(evidence or commit range)"]:::reuse --> Review
+    Review -->|"Findings returned"| Filter["Triage review (review-triage)"]:::work
+    Filter -->|"Clarify or challenge<br/>(no model edit)"| Continue
+    Filter --> Filtered["Filtered report"]:::work
+    Filtered -->|"Remaining findings"| Repair["Present filtered report<br/>and proposed repairs or options"]:::human
+    Repair -->|"Edit model"| ConfirmEdit["Confirm and write<br/>model changes"]:::work
+    ConfirmEdit --> Continue
     Repair -->|"No model edit"| Approval
     Filtered -->|"No findings remain<br/>(Pass)"| Approval
-    Review -->|"Pass, no findings"| Approval["Final human approval"]
-    Approval -->|"Changes requested"| Repair
-    Approval -->|Approved| Return["Return approved model; stop"]
+    Review -->|"Pass, no findings"| Approval["Final human approval"]:::human
+    Approval -->|"Changes requested"| ConfirmEdit
+    Approval -->|"Approved"| Return["Return approved model; stop"]:::done
+
+    classDef work fill:#f3f4f6,stroke:#6b7280,color:#1f2937
+    classDef human fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
+    classDef review fill:#ede9fe,stroke:#6d28d9,color:#2e1065
+    classDef reuse fill:#fef3e2,stroke:#c27803,color:#4a2b00
+    classDef done fill:#e6f4ea,stroke:#3b7a57,color:#183a27
 ```
 
 Adjust clarification depth to the supplied material. A sufficiently specified request needs no separate interview.
@@ -124,10 +133,11 @@ Keep unconfirmed proposals in conversation, not candidate files.
 ## Final review
 
 - Before submitting a versioned model, verify that all model files in scope are committed and include the current commit ID in the handoff.
-- Submit the complete current model, its sources and confirmation evidence to an independent review subagent. Pass [reviewer-prompt.md](reviewer-prompt.md) as a prompt reference for the reviewer to read directly; the caller does not need to read it.
-- When review results return, read and follow `review-triage` to verify findings, resolve false positives or over-defensive blocking claims directly with the original reviewer, and produce a filtered report of genuinely useful items.
+- Dispatch an independent review subagent with the complete current model, its sources and confirmation evidence, and retain its reviewer reference. Pass [reviewer-prompt.md](reviewer-prompt.md) as a prompt reference for the reviewer to read directly; the caller does not need to read it.
+- Keep the same reviewer through all follow-ups and reassessments by continuing its supported conversation channel rather than dispatching a fresh reviewer. Start a new reviewer only if the original reviewer session is unavailable (for example, after resuming in a new session), and pass the prior review conversations and decisions.
+- When review results return, read and follow `review-triage` to verify findings, resolve false positives or over-defensive blocking claims directly with the original reviewer through its conversation channel, and produce a filtered report of genuinely useful items.
 - When findings remain after filtering, present the filtered report in full (without compressing surviving findings into a terse checklist) alongside proposed repairs or decision options.
-- After human confirmation, follow [Write confirmed model content](#write-confirmed-model-content) for confirmed repairs and return the updated model to the same reviewer with the previous and current review commit IDs for versioned work. If the first review predates version control, see **Inspect versions during review** in `artifact-layout`.
+- After human confirmation of review repairs—or of changes requested during final human approval—follow [Write confirmed model content](#write-confirmed-model-content) and return the updated model to the same reviewer through its conversation channel, supplying the previous and current review commit IDs for versioned work. If the first review predates version control, see **Inspect versions during review** in `artifact-layout`.
 - Obtain final human approval once the review passes with no remaining findings, or after the human resolves any remaining contested findings without model edits.
 
 ## Return and stop

@@ -55,42 +55,50 @@ It shows direct human clarification, human-led progression and dependency-based 
 ```mermaid
 %%{init: {"htmlLabels": false}}%%
 flowchart TD
-    A["Approved basis"] --> B["Leader:<br/>macro design and roadmap"]
-    B --> C["Human confirms<br/>macro basis and roadmap"]
-    C --> R["Leader writes roadmap<br/>into issue.md"]
+    A["Approved basis"]:::work --> B["Leader:<br/>macro design and roadmap"]:::work
+    B --> C["Human confirms<br/>macro basis and roadmap"]:::human
+    C --> R["Leader writes roadmap<br/>into issue.md"]:::work
 
-    R -->|Human starts a ready group| S["Leader acts as designer<br/>or assigns the group to a designer"]
-    S --> D["Progressive modeling within the group"]
-    D --> E["Human confirms<br/>the complete group"]
-    E --> F["Designer writes<br/>assigned model files"]
+    R -->|Human starts a ready group| S["Leader acts as designer<br/>or assigns the group to a designer"]:::work
+    S --> D["Progressive modeling within the group"]:::work
+    D --> E["Human confirms<br/>the complete group"]:::human
+    E --> F["Designer writes<br/>assigned model files"]:::work
 
     F -->|Human starts another ready group| S
-    F -->|Human resumes with the leader| U["Leader coordination"]
+    F -->|Human resumes with the leader| U["Leader coordination"]:::work
 
-    U --> Q{"Roadmap coordination<br/>prerequisites met?"}
-    Q -->|No| V["Human continues<br/>prerequisite groups"]
+    U --> Q{"Roadmap coordination<br/>prerequisites met?"}:::work
+    Q -->|No| V["Human continues<br/>prerequisite groups"]:::human
     V --> S
 
-    Q -->|Yes| K["Leader reads required models<br/>and coordinates with the human"]
+    Q -->|Yes| K["Leader reads required models<br/>and coordinates with the human"]:::work
     K -->|Human starts next group| S
-    K -->|Changes required| H["Leader prepares<br/>coordinated changes"]
-    H --> I["Human confirms<br/>coordinated changes"]
-    I --> J["Leader updates<br/>affected model files"]
+    K -->|Changes required| H["Leader prepares<br/>coordinated changes"]:::work
+    H --> I["Human confirms<br/>coordinated changes"]:::human
+    I --> J["Leader updates<br/>affected model files"]:::work
     J --> K
-    K -->|Scope complete| G["Leader arranges<br/>independent final review"]
+    K -->|Scope complete| G["Leader dispatches independent reviewer<br/>(retains reviewer reference)"]:::review
 
-    G -->|"Findings returned"| P["Leader triages review (review-triage)<br/>resolves noise with reviewer"]
-    P -->|"Evidence dialogue<br/>(no model edit)"| G
-    P --> FR["Filtered report"]
-    FR -->|"Remaining findings"| T["Human reviews filtered report<br/>and decides repairs or resolution"]
-    T -->|"Edit model"| W["Leader repairs<br/>the affected model"]
-    W --> G
+    G --> Res["Review result"]:::review
+    Reassess["Continue same reviewer session<br/>(evidence or commit range)"]:::reuse --> Res
+    Res -->|"Findings returned"| P["Leader triages review (review-triage)"]:::work
+    P -->|"Clarify or challenge<br/>(no model edit)"| Reassess
+    P --> FR["Filtered report"]:::work
+    FR -->|"Remaining findings"| T["Human reviews filtered report<br/>and decides repairs or resolution"]:::human
+    T -->|"Edit model"| W["Human confirms; leader writes<br/>model changes"]:::work
+    W --> Reassess
     T -->|"No model edit"| N
     FR -->|"No findings remain<br/>(Pass)"| N
-    G -->|"Pass, no findings"| N["Human approves<br/>the complete model"]
-    N -->|Changes requested| C2["Leader prepares<br/>requested changes"]
-    C2 --> T
-    N -->|Approved| Z["Leader returns<br/>approved model; stop"]
+    Res -->|"Pass, no findings"| N["Human approves<br/>the complete model"]:::human
+    N -->|Changes requested| C2["Leader prepares<br/>requested changes"]:::work
+    C2 --> W
+    N -->|Approved| Z["Leader returns<br/>approved model; stop"]:::done
+
+    classDef work fill:#f3f4f6,stroke:#6b7280,color:#1f2937
+    classDef human fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
+    classDef review fill:#ede9fe,stroke:#6d28d9,color:#2e1065
+    classDef reuse fill:#fef3e2,stroke:#c27803,color:#4a2b00
+    classDef done fill:#e6f4ea,stroke:#3b7a57,color:#183a27
 ```
 
 Apply progressive modeling within each design scope. Module decomposition may lead to multiple macro-to-micro cycles.
@@ -181,10 +189,11 @@ Reconcile affected decisions and references while preserving unaffected confirme
 The leader organizes this whole-model stage and repairs findings across the complete model.
 
 - Before submitting a versioned model, verify that all model files in scope are committed and include the current commit ID in the handoff.
-- Submit the complete model, including all linked parts, sources and evidence to an independent reviewer. Pass [reviewer-prompt.md](reviewer-prompt.md) as a prompt reference for the reviewer to read directly; the leader does not need to read it.
-- When review results return, read and follow `review-triage` to verify findings, resolve false positives or over-defensive blocking claims directly with the original reviewer, and produce a filtered report of genuinely useful items.
+- Dispatch an independent reviewer with the complete model (including all linked parts), its sources and confirmation evidence, and retain its reviewer reference. Pass [reviewer-prompt.md](reviewer-prompt.md) as a prompt reference for the reviewer to read directly; the leader does not need to read it.
+- Keep the same reviewer through all follow-ups and reassessments by continuing its supported conversation channel rather than dispatching a fresh reviewer. Start a new reviewer only if the original reviewer session is unavailable (for example, after resuming in a new session), and pass the prior review conversations and decisions.
+- When review results return, read and follow `review-triage` to verify findings, resolve false positives or over-defensive blocking claims directly with the original reviewer through its conversation channel, and produce a filtered report of genuinely useful items.
 - When findings remain after filtering, present the filtered report in full (without compressing surviving findings into a terse checklist) alongside proposed repairs or decision options.
-- After human confirmation, follow [Write confirmed model content](#write-confirmed-model-content) for confirmed repairs and return the updated model to the same reviewer with the previous and current review commit IDs for versioned work. If the first review predates version control, see **Inspect versions during review** in `artifact-layout`.
+- After human confirmation of review repairs—or of changes requested during final human approval—follow [Write confirmed model content](#write-confirmed-model-content) and return the updated model to the same reviewer through its conversation channel, supplying the previous and current review commit IDs for versioned work. If the first review predates version control, see **Inspect versions during review** in `artifact-layout`.
 - Obtain final human approval once the review passes with no remaining findings, or after the human resolves any remaining contested findings without model edits.
 
 ## Return and stop

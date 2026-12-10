@@ -50,12 +50,12 @@ Watch for common noise:
 - **Meaningless feedback:** Cosmetic nitpicks with no practical impact on behavior, clarity or maintainability, or suggestions whose complexity and churn clearly outweigh their benefit.
 - **Inflated severity:** Unrequested scope or style preferences presented as blocking.
 
-If a finding is unclear, ask the original reviewer to clarify before judging it.
+If a finding is unclear, ask the original reviewer to clarify through its supported conversation channel before judging it.
 
 ## Filter noise through verification and dialogue
 
 - **Drop optional noise:** Discard optional notes that are factually wrong, over-defensive or meaningless. Do not carry dropped noise into the filtered report.
-- **Resolve blocking disagreements with the original reviewer:** For a blocking finding that is a misread, over-defensive demand, contradiction with approved decisions, meaningless feedback or inflated severity, do not add defensive workarounds. Reply directly with concrete evidence (locations, invariants, spec citations or test/runtime facts) and work through the facts together: if the reviewer surfaces valid new evidence, adopt the fix; if your evidence holds, expect the reviewer to narrow or withdraw the finding.
+- **Resolve blocking disagreements with the original reviewer:** For a blocking finding that is a misread, over-defensive demand, contradiction with approved decisions, meaningless feedback or inflated severity, do not add defensive workarounds. Reply directly to the original reviewer through its supported conversation channel (do not dispatch a new reviewer) with concrete evidence (locations, invariants, spec citations or test/runtime facts) and work through the facts together: if the reviewer surfaces valid new evidence, adopt the fix; if your evidence holds, expect the reviewer to narrow or withdraw the finding.
 - **Never drop blocking findings unilaterally:** A blocking item leaves the filtered report only after the original reviewer withdraws it upon checking the evidence.
 - **Escalate only when human judgment is needed:** Keep a contested item in the filtered report only when evidence-based dialogue genuinely stalls with no new facts changing positions, or when resolving it requires a human decision (an upstream requirement/design gap, a behavior or contract change, or a real tradeoff).
 

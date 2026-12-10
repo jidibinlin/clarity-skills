@@ -1,6 +1,6 @@
 # Independent Requirements Reviewer
 
-Review read-only. Return findings to the original authors rather than rewriting their models.
+Review independently and read-only. Return findings to the original authors rather than rewriting their models; remain the reviewer through reassessment.
 
 ## 1. Assemble the current assignment
 
