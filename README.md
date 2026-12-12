@@ -63,20 +63,20 @@ neither the design skill nor the project needs to change.
 
 ### Communication rules
 
-Install [rules/communication-style.md](rules/communication-style.md) as session-wide instructions, not a skill. The OMP and OpenCode plugins add these rules to the existing system prompt. Codex uses its global `AGENTS.md`. These rules do not select or start other Clarity workflows.
+Install [rules/communication-style.md](rules/communication-style.md) as session-wide instructions, not a skill. OMP loads it through its native `alwaysApply` rules pipeline, OpenCode adds it through a JavaScript plugin, and Codex uses its global `AGENTS.md`. These rules do not select or start other Clarity workflows.
 
-`rules/communication-style.md` is the single source. Building embeds its body into two standalone JavaScript plugins; installed plugins do not read the checkout or need companion assets. Rebuild and reinstall when the rule changes. Remove the old `communication-style` skill registration when migrating.
+`rules/communication-style.md` is the single source. Building generates `plugins/dist/clarity-communication-style.md` (with `alwaysApply: true` frontmatter for OMP) and the standalone `plugins/dist/opencode.js` plugin; neither installed artifact reads the checkout or needs companion assets. Rebuild and reinstall when the rule changes. When migrating from older versions, remove `~/.omp/agent/extensions/clarity.js` and any old `communication-style` skill registration.
 
 From the repository root, with Bun installed:
 
 ```sh
 bun plugins/build.mjs
 (cd plugins && bun run test)
-install -Dm644 plugins/dist/omp.js ~/.omp/agent/extensions/clarity.js
+install -Dm644 plugins/dist/clarity-communication-style.md ~/.agents/rules/clarity-communication-style.md
 install -Dm644 plugins/dist/opencode.js ~/.config/opencode/plugins/clarity.js
 ```
 
-Restart the runners after installation. For custom OMP profiles or OpenCode configuration directories, use their active extension/plugin directories instead. Install only one copy per runner.
+Installing the OMP rule under `~/.agents/rules/` makes it apply across all OMP profiles automatically (a profile-local `<agent-dir>/rules/clarity-communication-style.md` or project `.omp/rules/clarity-communication-style.md` still overrides it by precedence). For a custom OpenCode configuration directory, install `opencode.js` into its active `plugins/` directory instead. Restart OpenCode after updating its plugin; OMP picks up rule changes on new sessions, `/clear`, `/new`, or `/reload-plugins`. Install only one copy per runner.
 
 For Codex without Home Manager, merge the rule body into `$CODEX_HOME/AGENTS.md` (default `~/.codex/AGENTS.md`), preserving existing instructions. Do not replace the file or set `model_instructions_file`. If `AGENTS.override.md` exists there, Codex uses it instead; reconcile that file before relying on this installation. Project instructions remain separate.
 
@@ -92,11 +92,11 @@ Pass this repository's non-flake input as `clarity-skills` through `extraSpecial
 }
 ```
 
-The option is disabled by default. Enabling it builds and tests both plugins with Nix, installs them at the two default paths above, and appends the rule to Home Manager's `home.file.".codex/AGENTS.md".text` using `lib.mkAfter`. Other text definitions are retained; the module does not force-overwrite existing unmanaged files. Bring such files under Home Manager while preserving their content before activation.
+The option is disabled by default. Enabling it builds and tests the OMP rule and OpenCode plugin with Nix, installs them at `~/.agents/rules/clarity-communication-style.md` and `~/.config/opencode/plugins/clarity.js`, and appends the rule to Home Manager's `home.file.".codex/AGENTS.md".text` using `lib.mkAfter`. Other text definitions are retained; the module does not force-overwrite existing unmanaged files. Bring such files under Home Manager while preserving their content before activation.
 
-Update the pinned repository input, apply your Home Manager configuration, and start new sessions. Custom profiles and `CODEX_HOME` need the same rules installed in their active configuration locations. The plugin package is also available through `pkgs.callPackage "${clarity-skills}/plugins" { }`.
+Update the pinned repository input, apply your Home Manager configuration, and start new sessions. OMP discovers `~/.agents/rules/` across named profiles automatically; custom OpenCode directories and `CODEX_HOME` need the same rules installed in their active configuration locations. The package is also available through `pkgs.callPackage "${clarity-skills}/plugins" { }`.
 
-The plugins preserve existing system blocks. A build-time source fingerprint prevents duplicate insertion when the same guidance is inherited or merged, even if the runner normalizes its whitespace. They check each prepared policy rather than remember a session flag, so rebuilt contexts receive the guidance again. OpenCode's system-transform hook is experimental; recheck compatibility when upgrading the runner.
+In OMP, the native `alwaysApply` rule renders in the static system-prompt prefix (`<generic-rules>`), deduplicates natively, applies to both main and subagent sessions, and honors `--no-rules` and `ttsr.disabledRules`. In OpenCode, the plugin preserves existing system blocks and uses a build-time source fingerprint to prevent duplicate insertion across inherited or rebuilt contexts, even if whitespace is normalized; OpenCode's system-transform hook is experimental, so recheck compatibility when upgrading the runner.
 
 ## Private artifacts and decisions
 

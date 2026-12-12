@@ -6,8 +6,6 @@ let
     fileset = lib.fileset.unions [
       ./build.mjs
       ./package.json
-      ./shared
-      ./omp
       ./opencode
       ./tests
       ../rules/communication-style.md

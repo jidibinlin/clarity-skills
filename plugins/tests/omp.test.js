@@ -1,72 +1,46 @@
 import { describe, expect, test } from 'bun:test';
+import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
 
 const outdir = process.env.CLARITY_PLUGIN_BUILD || resolve(import.meta.dir, '../dist');
-const { default: clarity } = await import(pathToFileURL(resolve(outdir, 'omp.js')).href);
+const rulePath = resolve(outdir, 'clarity-communication-style.md');
+const sourcePath = resolve(import.meta.dir, '../../rules/communication-style.md');
 
-// Substitute only hook registration; invoke the bundled adapter with native string[] policy.
-function createPreparation() {
-  let handler;
-  clarity({ on(event, callback) { if (event === 'before_agent_start') handler = callback; } });
-  return async systemPrompt => {
-    const event = Object.freeze({
-      type: 'before_agent_start',
-      prompt: 'Hello',
-      images: Object.freeze([]),
-      systemPrompt,
-    });
-    const result = await handler(event, {});
-    return result?.systemPrompt ?? systemPrompt;
-  };
+function parseRule(raw) {
+  const match = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!match) return null;
+  const frontmatter = Object.fromEntries(
+    match[1]
+      .split('\n')
+      .map(line => line.trim())
+      .filter(Boolean)
+      .map(line => {
+        const idx = line.indexOf(':');
+        return [line.slice(0, idx).trim(), line.slice(idx + 1).trim()];
+      }),
+  );
+  return { frontmatter, body: match[2] };
 }
 
-describe('OMP communication guidance', () => {
-  test('preserves native policy blocks despite a skill listing', async () => {
-    const prepare = createPreparation();
-    const base = Object.freeze([
-      'Base policy. Available skill: communication-style.',
-      '<project-context>Repository policy and workstation data.</project-context>',
+describe('OMP communication rule', () => {
+  test('emits an alwaysApply native rule with no TTSR or agent restrictions', async () => {
+    const raw = await readFile(rulePath, 'utf8');
+    const parsed = parseRule(raw);
+    expect(parsed).not.toBeNull();
+    expect(parsed.frontmatter).toEqual({ alwaysApply: 'true' });
+  });
+
+  test('embeds the full communication-style body with the non-trigger notice and no XML wrapper', async () => {
+    const [raw, source] = await Promise.all([
+      readFile(rulePath, 'utf8'),
+      readFile(sourcePath, 'utf8'),
     ]);
-    const first = await prepare(base);
-    expect(first.slice(0, base.length)).toEqual(base);
-    expect(first).toHaveLength(base.length + 1);
-    expect(first.join('\n').match(/<clarity-communication-style(?:\s|>)/g)).toHaveLength(1);
-    expect(await prepare(first)).toBe(first);
-    expect(await prepare(base)).toEqual(first);
+    const parsed = parseRule(raw);
+    expect(parsed.body).toStartWith(
+      'Apply the following communication rules throughout this session.\n' +
+      'This block does not start any other Clarity workflow.\n\n',
+    );
+    expect(parsed.body.trimEnd()).toEndWith(source.trim());
+    expect(raw).not.toContain('<clarity-communication-style');
   });
-
-  test('the same registration guides a rebuilt base without retaining stale policy', async () => {
-    const prepare = createPreparation();
-    await prepare(['Old policy', '<project-context>Old directory</project-context>']);
-    const base = Object.freeze(['New policy', '<project-context>New directory</project-context>']);
-    const next = await prepare(base);
-    expect(next.slice(0, base.length)).toEqual(base);
-    expect(next.join('\n')).not.toContain('Old policy');
-    expect(next.join('\n')).not.toContain('Old directory');
-    expect(next.join('\n').match(/<clarity-communication-style(?:\s|>)/g)).toHaveLength(1);
-    expect(await prepare(next)).toBe(next);
-  });
-
-  test('a fresh child registration preserves inherited guidance and assignment blocks', async () => {
-    const parentPolicy = await createPreparation()(['Parent policy']);
-    const inherited = Object.freeze([...parentPolicy, 'Child role and assignment']);
-    const childPolicy = await createPreparation()(inherited);
-    expect(childPolicy).toBe(inherited);
-    expect(childPolicy.at(-1)).toBe('Child role and assignment');
-    expect(childPolicy.join('\n').match(/<clarity-communication-style(?:\s|>)/g)).toHaveLength(1);
-  });
-
-  test('inherited guidance embedded in a combined policy block remains unchanged', async () => {
-    const guided = await createPreparation()(['Base policy']);
-    const inherited = Object.freeze([guided.join('\n\n') + '\n\nChild policy']);
-    expect(await createPreparation()(inherited)).toBe(inherited);
-  });
-
-  test('inherited bootstrap survives whitespace normalization without reinsertion', async () => {
-    const parent = await createPreparation()(['Parent policy']);
-    const inherited = Object.freeze(parent.map(block => block.replace(/\n/g, '\r\n')));
-    expect(await createPreparation()(inherited)).toBe(inherited);
-  });
-
 });
