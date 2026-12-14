@@ -110,8 +110,7 @@ Apply progressive modeling within each closed-loop group.
 
 - Clarify triggering conditions, business rules, state changes, outcomes and consequential exceptions with the human.
 - Capture the reasons behind consequential business choices.
-- Add labeled **Acceptance criteria** beside the behavior they verify.
-- Assess when to present the complete group again, including its scenarios, rules, views and acceptance criteria.
+- Assess when to present the complete group again, including its scenarios, rules and views.
 
 **Confirmation unit:** Confirm the whole group, not individual rules or exceptions.
 
@@ -123,9 +122,9 @@ Read `artifact-layout` and follow **Record a confirmed write** for all workspace
 
 Integrate confirmed overviews and groups as clarification progresses.
 
-- Carry their diagrams, tables, scenarios, rules, acceptance criteria and essential explanations into the model. Do not replace them with prose summaries.
+- Carry their diagrams, tables, scenarios, rules and essential explanations into the model. Do not replace them with prose summaries.
 - Show the exact content and destination in the main response directly as rendered Markdown (not wrapped in an outer fenced code block), and obtain human confirmation before writing.
-- Reconfirm changed content before writing; when a group triggers macro updates, affected views or cross-flow acceptance criteria, include them in the same confirmation prompt.
+- Reconfirm changed content before writing; when a group triggers macro updates, affected views or cross-flow rule updates, include them in the same confirmation prompt.
 - Integrate refinements into their owning sections and update affected views, rather than accumulating interview history.
 
 Keep unconfirmed proposals in conversation, not candidate files.

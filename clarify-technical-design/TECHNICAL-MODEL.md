@@ -116,7 +116,7 @@ Each group's internal test plan covers its operations, state transitions and fai
 
 Integrate the current design into canonical sections, readable without reconstructing a conversation or amendment diary.
 
-- Keep context, decisive rationale and relevant acceptance outcomes beside the decisions they explain.
+- Keep context, decisive rationale and relevant verification outcomes beside the decisions they explain.
 - Resolved choices are not presented as undecided.
 
 References use file-level links. Identify specific functions or sections by name; do not use line numbers or line-based links.

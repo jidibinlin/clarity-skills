@@ -14,10 +14,6 @@ Imposed technical constraints belong here when they affect the requirements; ack
 
 Related concepts, behavior and rules form a coherent account of who acts, what happens and why. Confirmed refinements are integrated into their owning sections. The model is a clean current account, not accumulated interview rounds or patch notes, written in plain scannable prose rather than dense telegraphic jargon, and is understandable without the conversation.
 
-### Local acceptance
-
-Each substantive requirement has visibly labeled **Acceptance criteria** in its owning section. They state observable results under the relevant conditions, preserving meaningful boundaries and failure outcomes. Cross-flow acceptance belongs with the end-to-end flow; a detached checklist does not replace local acceptance.
-
 ### Background, rationale and precision
 
 Background and rationale are proportionate to what the reader needs to understand the decision. Consequential choices have their actual basis and relevant constraints, with accessible source references where needed. Facts, preferences and decisions are distinguishable. Numbers, conditions and exceptions retain their intended meaning.
@@ -30,10 +26,10 @@ Mermaid views explain material flows, relationships and scope. They agree with t
 
 ## Authorization and evidence validity
 
-Specification content—including reconciled macro updates and cross-flow acceptance—has human confirmation before it is written; candidate content remains in conversation. The original author and independent original reviewer carry repairs through to Pass.
+Specification content—including reconciled macro updates and affected cross-flow rules—has human confirmation before it is written; candidate content remains in conversation. The original author and independent original reviewer carry repairs through to Pass.
 
 Review and final human approval concern the current result. Final approval is distinct from write consent and does not authorize the next stage. `artifact-layout` owns workspace and artifact conventions.
 
 ## Review coverage
 
-The whole selected scope is faithful to confirmed intent, coherent, verifiable through local acceptance, and usable for the next modeling stage. Its diagrams and decision basis support that account.
+The whole selected scope is faithful to confirmed intent, coherent, clear on observable outcomes and boundaries, and usable for the next modeling stage. Its diagrams and decision basis support that account.
