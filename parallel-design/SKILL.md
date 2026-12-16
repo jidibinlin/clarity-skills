@@ -57,12 +57,7 @@ As the spec framer, prepare two separate artifacts before dispatching:
 ## 3. Dispatch configured read-only proposers
 
 - Dispatch every configured proposer from `harnesses.<active-harness>.proposers` in parallel in one batch, passing each entry's configured `model` and/or `agent` exactly as declared.
-- **Model parity stays scoped to proposers:** Only the proposers themselves use the configured peer-tier roster. If a proposer spawns factual scouts, those scouts keep their normal lightweight defaults.
-- **Read-only skeleton output:** Proposers inspect the codebase directly, never edit repository or specification files, and return a concise **proposal skeleton**:
-  1. Component/object topology and state ownership.
-  2. Core data shapes and boundary contracts.
-  3. Normal, concurrency and consequential failure paths.
-  4. Tradeoff rationale: alternatives considered and rejected, key assumptions, and the biggest remaining risk.
+- Pass [proposer-prompt.md](proposer-prompt.md) as the prompt reference for each proposer to read directly (the spec framer does not need to read it), followed by your proposal brief (and the assigned paradigm when running a constrained fork). Do not pass the hidden rubric.
 - If a proposer is rejected by the harness or fails to return a usable proposal, report the failure honestly rather than silently substituting a lower-tier default worker. Proceed only if at least 2 usable proposals remain (or ask the human how to proceed when fewer remain).
 
 ## 4. Review and compare as the spec framer

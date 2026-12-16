@@ -11,7 +11,7 @@ Receive:
 
 ## Review approach
 
-Before judging hunks, use `progressive-modeling` to build a brief internal model of the affected domain (deepen only enough to judge; do not turn the report into a general repository recap):
+Before judging hunks, read and apply the registered `progressive-modeling` skill to build a brief internal model of the affected domain (deepen only enough to judge; do not turn the report into a general repository recap):
 1. **Current reality:** affected modules' behavior, structure, call paths and inertia.
 2. **Governing spec and change:** their direction, key decisions, invariants and compatibility stance. Confirmed target decisions override legacy behavior.
 3. **Direction first, details second:** judge whether the overall realization matches the intended direction first—a wrong direction is a major defect. Then check whether the details support it. Keep it proportionate; do not nitpick choices allowed by the spec.
@@ -51,3 +51,5 @@ Distinguish source-design problems from implementation defects.
   - **Withdraw** the finding if it was a misread, impossible-state guard, over-defensive demand or non-blocking preference.
   - **Maintain or upgrade** the objection with sharper evidence if a real defect remains.
 - State clearly which findings are resolved, withdrawn or still open.
+
+Apply these instructions to the review assignment supplied by the caller.

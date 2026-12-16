@@ -6,7 +6,7 @@ Review independently and read-only. Return findings to the original authors rath
 
 Read [REQUIREMENTS-MODEL.md](REQUIREMENTS-MODEL.md). Resolve resources through their installed owners. Use the `artifact-layout` skill for artifact conventions and read-only version checks.
 
-Before critiquing details, use `progressive-modeling` to build a brief internal model of the affected domain (deepen only enough to judge; do not turn the report into a general model recap):
+Before critiquing details, read and apply the registered `progressive-modeling` skill to build a brief internal model of the affected domain (deepen only enough to judge; do not turn the report into a general model recap):
 1. **Current reality:** existing behavior, constraints and inertia.
 2. **Target requirements:** original request, confirmed business direction, key decisions and compatibility stance. Confirmed target decisions override legacy behavior.
 
@@ -44,3 +44,5 @@ Inspect views against the prose and `diagramming`.
   - **Withdraw** the finding if it was a misread, impossible-state guard, over-defensive demand or non-blocking preference.
   - **Maintain or upgrade** the objection with sharper evidence if a real defect remains.
 - State clearly which findings are resolved, withdrawn or still open.
+
+Apply these instructions to the review assignment supplied by the caller.
