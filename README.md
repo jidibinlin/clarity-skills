@@ -31,6 +31,7 @@ The original implementer uses `tdd` for initial behavior and behavioral repairs,
 - [code-review](code-review/SKILL.md): Spec and Standards review criteria and independent subagent dispatch. Returns separate reports; `implement` owns evaluation, repairs, rebuttals and re-review with the same reviewers.
   Adapted from [Matt Pocock v1.3.1](https://github.com/mattpocock/skills/blob/v1.3.1/skills/engineering/code-review/SKILL.md) under its [MIT license](code-review/LICENSE.mattpocock).
 - [review-triage](review-triage/SKILL.md): on-demand evaluation and filtering of review reports—resolving false positives or over-defensive claims with the reviewer and keeping only genuinely useful items.
+- [parallel-design](parallel-design/SKILL.md): parallel read-only design proposals from user-configured peer-tier proposers, reviewed by the spec framer before human selection.
 - [artifact-layout](artifact-layout/SKILL.md): private workspace layout, file responsibilities and local Git history.
 - [collaboration-guidance](collaboration-guidance/SKILL.md): reusable factual scouts, scope and naming, preparation and consultation. Technical clarification owns its design coordination, writing and approval flow.
 
@@ -42,7 +43,7 @@ Micro technical proposals and document drafts present concrete definitions with 
 
 Register complete skill directories and their dependencies in the agent harness. Stages use `artifact-layout` and `review-triage`; implementation also uses `tdd` and `code-review`. Code reviewers read `tdd`'s TESTING.md directly. Resolve cross-skill resources through their registered owner and companion files relative to the installed skill. Reading a reference does not start its owner's workflow.
 
-Register [diagramming](diagramming/SKILL.md) alongside `communication-style` so sessions, `progressive-modeling`, requirements clarification, technical clarification and their independent reviewers can load it on demand. Requirements clarification, technical clarification and code review use `progressive-modeling`. Register [brainstorming](brainstorming/SKILL.md) alongside it for optional exploration when a direction is unclear. Technical clarification also uses `collaboration-guidance`.
+Register [diagramming](diagramming/SKILL.md) alongside `communication-style` so sessions, `progressive-modeling`, requirements clarification, technical clarification and their independent reviewers can load it on demand. Requirements clarification, technical clarification and code review use `progressive-modeling`. Register [brainstorming](brainstorming/SKILL.md) alongside it for optional exploration when a direction is unclear. Technical clarification also uses `collaboration-guidance` and `parallel-design`.
 
 Ordinary directory copying is sufficient; no source symlinks or installation-manager-specific packaging is required. Installed skills need not be siblings. OMP supports `skill://<name>` and `skill://<name>/<resource>`; other harnesses use native discovery. Register `tdd` and `code-review` unambiguously alongside any upstream skills. Installing skill directories alone does not change global instructions.
 
@@ -60,6 +61,32 @@ Alternatively, list the **parent of the skill directory** under `skills.customDi
 in the active agent directory's `config.yml`. Other harnesses can register the same skill
 name through their native discovery. To change hosts, replace the selected implementation;
 neither the design skill nor the project needs to change.
+
+### Configuring parallel design proposers
+
+[parallel-design](parallel-design/SKILL.md) dispatches peer-tier proposers from a user-managed configuration file at `${XDG_CONFIG_HOME:-$HOME/.config}/clarity-skills/parallel-design.yml`, keyed by harness so each harness uses its own native model or agent selectors:
+
+```yaml
+harnesses:
+  omp:
+    proposers:
+      - id: neon
+        model: antigravity-acp-provider/gemini-4-neon:high
+      - id: astra
+        model: openai-codex/gpt-6.3-astra:high
+```
+
+Each entry in `harnesses.<harness>.proposers` specifies an `id` plus at least one of `model` (per-call model selector) or `agent` (named subagent). Configure at least two peer-tier proposers comparable to the spec framer and reviewer; if the file or active harness section is missing, `parallel-design` stops and reports the missing configuration rather than silently downgrading to lower-tier default workers.
+
+For OMP, enable per-call model selection in the active agent directory's `config.yml` and narrow it to your proposer models with `task.perCallModelAllow` (exact `provider/model-id` without thinking suffix) so ordinary `task` calls stay on their default model unless `parallel-design` explicitly passes `tasks[].model`:
+
+```yaml
+task:
+  perCallModel: "on"
+  perCallModelAllow:
+    - openai-codex/gpt-6.3-astra
+    - antigravity-acp-provider/gemini-4-neon
+```
 
 ### Communication rules
 
