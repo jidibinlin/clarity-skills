@@ -38,6 +38,8 @@ test-project/
   coordinator = { ompConfigDir = "roles/coordinator"; prompt = "owner.md"; };
   subject.ompConfigDir = "roles/subject";
   workspaceSource = "scene";  # 不需要初始工程时，删掉这行
+  # 可选：拷贝额外用户级文件或目录到隔离 HOME（不能覆盖 .omp/）
+  # homeFiles = { ".config/clarity-skills/parallel-design.yml" = "home/parallel-design.yml"; };
 }
 ```
 

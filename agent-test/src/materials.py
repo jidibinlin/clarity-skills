@@ -354,6 +354,47 @@ def prepare_role(tree, run, name, declaration):
     return Role(models["default"], bindings)
 
 
+def copy_home_files(tree, run, entries):
+    home = (run / "home").resolve()
+    home.mkdir(parents=True, exist_ok=True)
+    for target, source_rel in mapping(entries, "test.nix homeFiles").items():
+        if not isinstance(target, str) or not target or Path(target).is_absolute():
+            raise SubmissionError(
+                f"homeFiles target {target!r} must be a HOME-relative path"
+            )
+        parts = Path(target).parts
+        if not parts or ".." in parts or parts[0] == ".omp":
+            raise SubmissionError(f"homeFiles target {target!r} is not allowed")
+        if (
+            not isinstance(source_rel, str)
+            or not source_rel
+            or Path(source_rel).is_absolute()
+        ):
+            raise SubmissionError(
+                f"homeFiles.{target} must be a project-relative path"
+            )
+        resolved = (tree / source_rel).resolve()
+        if not resolved.is_relative_to(tree):
+            raise SubmissionError(
+                f"homeFiles.{target} falls outside the selected worktree"
+            )
+        dst = home.joinpath(*parts)
+        if not dst.resolve().is_relative_to(home):
+            raise SubmissionError(
+                f"homeFiles target {target!r} falls outside isolated HOME"
+            )
+        if resolved.is_dir():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copytree(resolved, dst, symlinks=True, dirs_exist_ok=True)
+        elif resolved.is_file():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(resolved, dst)
+        else:
+            raise SubmissionError(
+                f"homeFiles.{target}: missing file or directory {source_rel!r}"
+            )
+
+
 def prepare(tree, run):
     material(tree, "flake.nix", "development environment")
     description = material(tree, "test.nix", "test description")
@@ -370,6 +411,8 @@ def prepare(tree, run):
     for name in ("subject", "coordinator"):
         declaration = mapping(spec.get(name), f"test.nix {name}")
         roles[name] = prepare_role(tree, run, name, declaration)
+    if "homeFiles" in spec:
+        copy_home_files(tree, run, spec["homeFiles"])
     prompt = material(tree, spec["coordinator"].get("prompt"), "coordinator.prompt")
     shutil.copyfile(prompt, run / "coordinator-prompt.md")
     # OMP walks ancestors for AGENTS.md and project skills using its own
