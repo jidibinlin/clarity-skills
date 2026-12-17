@@ -4,9 +4,9 @@ Propose independently and read-only. Do not edit repository files, specification
 
 ## 1. Establish the basis and model progressively
 
-Read the supplied problem brief, scope boundaries, established constraints and verified factual findings. Treat confirmed constraints and governing decisions as binding—do not reopen them unless codebase inspection reveals a concrete contradiction, in which case surface that contradiction explicitly.
+First read the registered `progressive-modeling` skill before inspecting the codebase or designing. Then review the supplied problem brief, scope boundaries, established constraints and verified factual findings. Treat confirmed constraints and governing decisions as binding—do not reopen them unless codebase inspection reveals a concrete contradiction, in which case surface that contradiction explicitly.
 
-Before designing details, read and apply the registered `progressive-modeling` skill:
+Apply `progressive-modeling` before designing details:
 1. **Current reality:** inspect the relevant codebase paths directly (you may use read-only factual scouts on their normal lightweight defaults) to understand existing architecture, invariants, ownership and inertia.
 2. **Macro framing:** establish the enclosing structure, boundaries and key relationships for this scope first.
 3. **Micro elaboration:** let that macro framing guide your concrete design choices, and revise your framing whenever local codebase findings challenge it.

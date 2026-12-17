@@ -4,9 +4,9 @@ Review independently and read-only. The leader owns whole-model repairs; remain 
 
 ## Establish the review basis
 
-Read [TECHNICAL-MODEL.md](TECHNICAL-MODEL.md). Resolve resources through their registered owners; import standards without invoking author workflows. Use the `artifact-layout` skill for artifact location, ownership and read-only version checks.
+First read [TECHNICAL-MODEL.md](TECHNICAL-MODEL.md) and the registered `progressive-modeling` skill before inspecting the model. Resolve resources through their registered owners; import standards without invoking author workflows. Use the `artifact-layout` skill for artifact location, ownership and read-only version checks.
 
-Before critiquing details, read and apply the registered `progressive-modeling` skill to build a brief internal model of the affected domain (deepen only enough to judge; do not turn the report into a general model recap):
+Apply `progressive-modeling` before critiquing details to build a brief internal model of the affected domain (deepen only enough to judge; do not turn the report into a general model recap):
 1. **Current reality:** the codebase's existing facts, architecture tone, direction and inertia.
 2. **Target design:** approved requirements, technical direction, key decisions and compatibility stance.
 

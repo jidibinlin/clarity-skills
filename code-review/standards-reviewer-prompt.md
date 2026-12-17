@@ -11,7 +11,7 @@ Receive:
 
 ## Review approach
 
-Before judging hunks, read and apply the registered `progressive-modeling` skill to build a brief internal model of the affected domain (deepen only enough to judge; do not turn the report into a general repository recap):
+First read the registered `progressive-modeling` skill (alongside `TESTING.md`) before inspecting the diff. Apply it before judging hunks to build a brief internal model of the affected domain (deepen only enough to judge; do not turn the report into a general repository recap):
 1. **Current reality:** existing conventions, design tone, direction and inertia.
 2. **This change and standards:** its engineering direction, decisions, compatibility stance and governing standards. Confirmed target decisions override legacy inertia.
 3. **Direction first, details second:** judge the overall direction and structure first—a wrong direction is a major defect. Then check whether the details support that direction and fit project inertia. Keep it proportionate; do not nitpick.
