@@ -78,7 +78,7 @@ harnesses:
 
 Each entry in `harnesses.<harness>.proposers` specifies an `id` plus at least one of `model` (per-call model selector) or `agent` (named subagent). Configure at least two peer-tier proposers comparable to the spec framer and reviewer; if the file or active harness section is missing, `parallel-design` stops and reports the missing configuration rather than silently downgrading to lower-tier default workers.
 
-For OMP, enable per-call model selection in the active agent directory's `config.yml` and narrow it to your proposer models with `task.perCallModelAllow` (exact `provider/model-id` without thinking suffix) so ordinary `task` calls stay on their default model unless `parallel-design` explicitly passes `tasks[].model`:
+For OMP, configure the active agent directory's `config.yml` to allow per-call proposer models, narrow `task.perCallModelAllow` to exact `provider/model-id` values (without thinking suffixes), and set `task.maxRecursionDepth: 2` if you want proposers to be able to spawn lightweight read-only scouts:
 
 ```yaml
 task:
@@ -86,6 +86,7 @@ task:
   perCallModelAllow:
     - openai-codex/gpt-6.3-astra
     - antigravity-acp-provider/gemini-4-neon
+  maxRecursionDepth: 2
 ```
 
 ### Communication rules

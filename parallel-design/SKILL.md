@@ -63,7 +63,7 @@ Prepare two separate artifacts before dispatching:
 ## 3. Dispatch or reuse configured read-only proposers
 
 - **First scope:** Dispatch every configured proposer in parallel in one batch. Pass each entry's `model` and/or `agent` verbatim.
-- **First-scope prompt:** Pass [proposer-prompt.md](proposer-prompt.md) as a prompt reference for each proposer to read directly (the spec framer does not need to read it), followed by the brief and any assigned paradigm. Retain each proposer's conversation reference by roster `id`.
+- **First-scope prompt:** Pass [proposer-prompt.md](proposer-prompt.md) through the registered `parallel-design` skill as a prompt reference for each proposer to read directly (the spec framer does not need to read it), followed by the brief and any assigned paradigm. Retain each proposer's conversation reference by roster `id`.
 - **Later scopes:** Reuse those existing proposers in parallel through their conversation channels. Do not repeat `proposer-prompt.md`. Send only newly confirmed upstream decisions, the new scope's brief, and any assigned paradigm.
 - **Keep proposers independent:** Never pass one proposer's raw proposal to another. Never let proposers talk to each other. Never pass the hidden rubric.
 - **Unavailable session:** If an earlier proposer session is unavailable (for example after resuming in a new session), spawn a fresh proposer for that roster entry with [proposer-prompt.md](proposer-prompt.md), the current confirmed basis, and the new brief.

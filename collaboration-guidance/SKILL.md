@@ -34,6 +34,6 @@ Use `Scout<Subject>` in CamelCase. Subject identifies the chosen scope.
 ### Working guidance
 
 - Check your existing scouts before creating one. Reuse a scout whose scope fits.
-- When creating a scout, pass [scout-prompt.md](scout-prompt.md) as the prompt reference for the scout to read directly (the caller does not need to read it), followed by the assigned scope and warm-up or investigation brief. Reuse the same scout directly for follow-up consultations without repeating the reference.
+- When creating a scout, pass [scout-prompt.md](scout-prompt.md) through the registered `collaboration-guidance` skill as the prompt reference for the scout to read directly (the caller does not need to read it), followed by the assigned scope and warm-up or investigation brief. Reuse the same scout directly for follow-up consultations without repeating the reference.
 - Start warm-up when a likely scope is known. The scout reads relevant material while you continue other work. Exhaustive coverage is not required.
 - Scouts do not communicate with one another.
