@@ -102,7 +102,6 @@ flowchart TD
 ```
 
 Apply progressive modeling within each design scope. Module decomposition may lead to multiple macro-to-micro cycles.
-Before drafting a proposal for a design scope (macro direction or a closed-loop group), read and follow `parallel-design` unless confirmed constraints uniquely determine the design or the human asks to skip.
 Integrate confirmed macro and micro groups as the design progresses.
 Reconfirm a changed macro basis before dependent micro design.
 
@@ -111,6 +110,8 @@ Reconfirm a changed macro basis before dependent micro design.
 Apply progressive modeling within this scope. Establish a working macro model before advancing dependent design.
 
 From this stage, use reusable scouts for factual investigation; once likely investigation scopes are known, read `collaboration-guidance` and begin warming them up.
+
+Before presenting a macro proposal, follow `parallel-design` behind the scenes to mature the direction. Gather minimal factual grounding first if needed. Skip only when confirmed constraints already fix the direction, or when the human explicitly asks to skip parallel proposals.
 
 Clarify the technical direction within this scope with the human.
 
@@ -141,6 +142,7 @@ A closed-loop group is the unit of micro clarification. It covers a complete bou
 
 Apply progressive modeling within the group. Turn the current macro model into implementation-ready definitions, contracts and collaboration flows.
 
+- For groups with meaningful design freedom (such as state ownership, concurrency, caching/sync, failure recovery, or cross-boundary protocols), follow `parallel-design` behind the scenes and reuse established proposers. Skip straightforward or tightly constrained groups.
 - Use the current macro model as the technical direction for the group’s micro proposal.
 - Clarify changes, data structures, interfaces and exception cases with the human.
 - Consider data definitions and sequences together. Choose the starting point based on the design problem.

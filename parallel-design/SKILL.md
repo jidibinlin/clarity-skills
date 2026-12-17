@@ -1,23 +1,25 @@
 ---
 name: parallel-design
-description: Run independent parallel design proposals from user-configured peer-tier proposers, then review and compare them as the spec framer before human selection.
+description: Run reusable peer-tier design proposals behind the scenes to mature a design before presenting it to the human.
 ---
 
 # Parallel Design
 
-Generate independent, read-only design proposals in parallel to break single-model anchoring, then review and compare them as the spec framer so the human can select a base direction and any ideas worth grafting.
+Generate independent, read-only proposals in parallel behind the scenes. This breaks single-model anchoring, catches blind spots early, and brings a more mature proposal to the human.
+
+Reuse the same proposers across scopes in a design session so their loaded context is not wasted.
 
 ```mermaid
 flowchart TD
     Config["1. Load proposer roster<br/>(parallel-design.yml → active harness)"]:::frame -->|"Missing or < 2 proposers"| Stop["Stop & report missing config<br/>(never silently downgrade)"]:::warn
-    Config -->|"2+ peer-tier proposers"| Frame["2. Frame brief & hidden rubric<br/>(spec framer)"]:::frame
-    Frame --> P1["3. Proposer 1<br/>(read-only skeleton + rationale)"]:::proposer
+    Config -->|"2+ peer-tier proposers"| Frame["2. Frame brief & hidden rubric<br/>(gather minimal facts first if missing)"]:::frame
+    Frame -->|"First scope: spawn & retain refs<br/>Later scopes: reuse with confirmed updates"| P1["3. Proposer 1<br/>(read-only skeleton + rationale)"]:::proposer
     Frame --> P2["Proposer 2+<br/>(read-only skeleton + rationale)"]:::proposer
-    P1 --> Review["4. Spec framer reviews proposals<br/>(verify facts → score rubric → read signal)"]:::frame
+    P1 --> Review["4. Spec framer verifies & evaluates<br/>(facts → hidden rubric → signal)"]:::frame
     P2 --> Review
-    Review -->|"Convergence or<br/>complementary strengths"| Present["5. Present comparison to human<br/>(recommended base + 1-2 grafts)"]:::human
-    Review -.->|"Wild divergence<br/>(underspecified boundary)"| Clarify["Surface missing constraints<br/>to human"]:::warn
-    Clarify -.-> Frame
+    Review -->|"Convergence or<br/>clear best base + clean grafts"| Mature["5a. Synthesize 1 mature proposal<br/>for calling workflow"]:::human
+    Review -.->|"Genuine directional fork<br/>or missing constraint"| Fork["5b. Surface only the decision fork<br/>to human"]:::warn
+    Fork -.-> Frame
 
     classDef frame fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
     classDef proposer fill:#f3e5f5,stroke:#7b1fa2,color:#4a148c
@@ -27,58 +29,64 @@ flowchart TD
 
 ## When to use and when to skip
 
-- **Use** when a bounded design problem has meaningful architectural or behavioral degrees of freedom—such as state ownership, cross-boundary collaboration, concurrency or consistency semantics, caching or synchronization, lifecycle recovery, or new abstractions.
-- **Skip** when established constraints already determine the design uniquely (for example, straightforward field mapping or config plumbing) or when the human asks to skip.
+- **Use** when a scope has meaningful design freedom, such as macro direction, state ownership, cross-boundary collaboration, concurrency, caching or sync, failure recovery, or new abstractions.
+- **Skip** when confirmed constraints already fix the design, or when the scope is straightforward plumbing (such as simple field mapping, routine schema validation, or config wiring).
+- **Explicit human skip:** Skip when the human explicitly asks to skip parallel proposals.
+- **Not multi-designer sessions:** `parallel-design` runs read-only subagents behind the scenes. Preferences like "proceed sequentially in one session" or "start this group directly" do not mean skip it.
+- **Missing facts are not a reason to skip:** Gather minimal factual grounding first (for example via a scout), then frame the brief and run parallel proposals.
 
 ## 1. Load the configured proposer roster
 
-Read the user's proposer configuration from `${XDG_CONFIG_HOME:-$HOME/.config}/clarity-skills/parallel-design.yml` and look up `harnesses.<active-harness>.proposers` for the harness currently running this session.
+Read `${XDG_CONFIG_HOME:-$HOME/.config}/clarity-skills/parallel-design.yml`. Look up `harnesses.<active-harness>.proposers` for the active harness.
 
 Each proposer entry declares an `id` and at least one harness-native dispatch field:
 - `model`: harness-recognized model selector when the harness supports per-call model selection.
 - `agent`: named subagent type when the harness dispatches by agent definition.
 
-**Fail closed when unconfigured:** If the file is missing, the active harness has no section, or fewer than 2 valid peer-tier proposers are configured, stop and report the missing configuration path and section to the human. Let the human decide whether to configure it first or skip parallel proposals for this scope. Never silently downgrade proposals to default lower-tier workers or lightweight scouts.
+**Fail closed when unconfigured:** Stop if the file is missing, the active harness has no section, or fewer than 2 valid proposers are configured. Report the missing path and section to the human so they can configure it or skip parallel proposals. Never silently downgrade to default lower-tier workers or lightweight scouts.
 
 ## 2. Frame the brief and hidden rubric
 
-As the spec framer, prepare two separate artifacts before dispatching:
+Prepare two separate artifacts before dispatching:
 
 1. **Shared proposal brief** (sent identically to every proposer):
-   - The problem goal, scope boundaries, and established constraints or governing decisions (which proposers must not reopen).
-   - Relevant codebase paths and verified factual findings—pass facts and constraints, not your own tentative solution.
+   - State the problem goal, scope boundaries, and binding constraints or decisions. Proposers must not reopen confirmed decisions.
+   - Provide relevant codebase paths and verified facts. Pass facts and constraints, not your own tentative solution.
+   - On follow-up scopes, include newly confirmed upstream decisions and changed constraints since the previous round. Every reused proposer must align on the adopted basis.
    - Choose the exploration mode:
-     - **Open exploration** (default): every proposer receives the same brief so clean contexts and distinct models explore naturally.
-     - **Constrained fork:** when competing paradigms are already visible, assign each configured proposer one paradigm to push to its honest limit so real tradeoffs and failure modes surface instead of safe compromises.
-2. **Hidden evaluation rubric** (kept by the spec framer; do not send to proposers):
-   - Define 3–5 concrete criteria that matter most for this specific problem (such as single state ownership, concurrency or blocking risk, fit with existing invariants, change surface, or future evolvability).
-   - Keeping the rubric hidden prevents proposers from optimizing superficially for a checklist instead of designing coherently.
+     - **Open exploration** (default): send every proposer the same brief so each explores naturally.
+     - **Constrained fork:** when competing paradigms are already visible, assign one paradigm per proposer so each pushes it to its honest limit.
+2. **Hidden evaluation rubric** (kept private by the spec framer):
+   - Define 3–5 concrete criteria for this problem (for example, state ownership, concurrency risk, invariant fit, change surface, or evolvability).
+   - Keep the rubric hidden so proposers design coherently instead of gaming a checklist.
 
-## 3. Dispatch configured read-only proposers
+## 3. Dispatch or reuse configured read-only proposers
 
-- Dispatch every configured proposer from `harnesses.<active-harness>.proposers` in parallel in one batch, passing each entry's configured `model` and/or `agent` exactly as declared.
-- Pass [proposer-prompt.md](proposer-prompt.md) as the prompt reference for each proposer to read directly (the spec framer does not need to read it), followed by your proposal brief (and the assigned paradigm when running a constrained fork). Do not pass the hidden rubric.
-- If a proposer is rejected by the harness or fails to return a usable proposal, report the failure honestly rather than silently substituting a lower-tier default worker. Proceed only if at least 2 usable proposals remain (or ask the human how to proceed when fewer remain).
+- **First scope:** Dispatch every configured proposer in parallel in one batch. Pass each entry's `model` and/or `agent` verbatim.
+- **First-scope prompt:** Pass [proposer-prompt.md](proposer-prompt.md) as a prompt reference for each proposer to read directly (the spec framer does not need to read it), followed by the brief and any assigned paradigm. Retain each proposer's conversation reference by roster `id`.
+- **Later scopes:** Reuse those existing proposers in parallel through their conversation channels. Do not repeat `proposer-prompt.md`. Send only newly confirmed upstream decisions, the new scope's brief, and any assigned paradigm.
+- **Keep proposers independent:** Never pass one proposer's raw proposal to another. Never let proposers talk to each other. Never pass the hidden rubric.
+- **Unavailable session:** If an earlier proposer session is unavailable (for example after resuming in a new session), spawn a fresh proposer for that roster entry with [proposer-prompt.md](proposer-prompt.md), the current confirmed basis, and the new brief.
+- **Dispatch failure:** If a proposer is rejected or fails, report it honestly instead of substituting a lower-tier worker. Proceed only if at least 2 usable proposals remain; otherwise ask the human how to proceed.
 
 ## 4. Review and compare as the spec framer
 
-Review the proposals yourself rather than outsourcing judgment to a detached third reviewer—you hold the live human conversation, confirmed intent, established constraints and factual investigation context.
+Review the proposals yourself instead of delegating to a third reviewer. You hold the live conversation, confirmed intent, constraints, and factual context.
 
 Read every proposal end to end before forming a preference:
 
-1. **Verify hard facts first:** Check each proposal's claims against inspected code and established constraints. Separate **hard disqualifiers** (violating confirmed constraints or relying on nonexistent codebase mechanisms) from legitimate **tradeoffs**.
-2. **Score criterion by criterion against your hidden rubric:** Compare every proposal on each rubric criterion instead of holistic feel, actively guarding against style bias if a proposer shares your model family.
+1. **Verify hard facts first:** Check each claim against inspected code and confirmed constraints. Separate hard disqualifiers (broken constraints or nonexistent mechanisms) from valid tradeoffs.
+2. **Score against the hidden rubric:** Compare proposals criterion by criterion instead of by holistic feel. Guard against style bias when a proposer shares your model family.
 3. **Read the group signal:**
-   - **Strong convergence:** Proposers independently arrive at the same core shape. Report the consensus and proceed without artificial grafting.
-   - **Complementary strengths:** Pick one cleanest, most evolvable **base**, and identify at most 1–2 concrete ideas from other proposals worth grafting cleanly into that base. Never mechanically average incompatible architectures.
-   - **Wild divergence:** Usually indicates the problem boundary or an upstream premise is still underspecified. Surface the missing constraint to the human instead of forcing a pick.
+   - **Strong convergence:** Proposers independently reach the same core shape. Adopt it without artificial grafting.
+   - **Complementary strengths:** Pick the cleanest **base** and graft at most 1–2 concrete ideas that fit cleanly. Never average incompatible architectures.
+   - **Genuine divergence:** Competing valid directions depend on human priority, or an upstream boundary is underspecified. Surface that fork or missing constraint instead of guessing.
 
-## 5. Present to the human for selection
+## 5. Synthesize a mature proposal (or surface a genuine fork)
 
-Present the review transparently so the human makes the directional call:
+Reduce human review burden. Do not turn every scope into an A/B grading exercise.
 
-- The rubric criteria used and the group signal (convergence, complementary strengths, or divergence).
-- A side-by-side comparison table of the proposals (core shape, key strengths, verified hard issues or risks, and notable rejected alternatives).
-- Your recommended base, any 1–2 specific graft candidates and why they fit cleanly, plus any open constraints surfaced by divergence.
+- **Default (convergence or clear best base):** Synthesize **one mature proposal** from the winning base and any clean grafts. Present it normally through the calling workflow. Briefly note key rejected alternatives only when they clarify a real tradeoff. Do not dump raw proposal tables or rubric scores unless asked.
+- **Exception (genuine fork or missing constraint):** Surface only the specific fork or missing constraint to the human. Give concise options, tradeoffs, and a recommendation.
 
-Stop after handing the human a clear directional choice; the calling workflow owns subsequent drafting, confirmation and file writes.
+The calling workflow owns subsequent drafting, confirmation and file writes.

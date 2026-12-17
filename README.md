@@ -31,7 +31,7 @@ The original implementer uses `tdd` for initial behavior and behavioral repairs,
 - [code-review](code-review/SKILL.md): Spec and Standards review criteria and independent subagent dispatch. Returns separate reports; `implement` owns evaluation, repairs, rebuttals and re-review with the same reviewers.
   Adapted from [Matt Pocock v1.3.1](https://github.com/mattpocock/skills/blob/v1.3.1/skills/engineering/code-review/SKILL.md) under its [MIT license](code-review/LICENSE.mattpocock).
 - [review-triage](review-triage/SKILL.md): on-demand evaluation and filtering of review reports—resolving false positives or over-defensive claims with the reviewer and keeping only genuinely useful items.
-- [parallel-design](parallel-design/SKILL.md): parallel read-only design proposals from user-configured peer-tier proposers, reviewed by the spec framer before human selection.
+- [parallel-design](parallel-design/SKILL.md): reusable peer-tier proposals run behind the scenes to mature designs before presenting them to the human.
 - [artifact-layout](artifact-layout/SKILL.md): private workspace layout, file responsibilities and local Git history.
 - [collaboration-guidance](collaboration-guidance/SKILL.md): reusable factual scouts, scope and naming, preparation and consultation. Technical clarification owns its design coordination, writing and approval flow.
 
