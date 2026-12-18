@@ -12,7 +12,15 @@ Imposed technical constraints belong here when they affect the requirements; ack
 
 ## Coherent domain flows
 
-Related concepts, behavior and rules form a coherent account of who acts, what happens and why. Confirmed refinements are integrated into their owning sections. The model is a clean current account, not accumulated interview rounds or patch notes, written in plain scannable prose rather than dense telegraphic jargon, and is understandable without the conversation.
+Related concepts, behavior and rules form a coherent account of who acts, what happens and why.
+
+### Integration and readability
+
+Keep the model a clean current account that is understandable without the conversation.
+
+- Integrate confirmed refinements, rules, boundaries and exceptions into their owning concept or flow sections, rather than accumulating interview rounds, patch notes or detached "Key points" / "Constraints" list sections.
+- State each rule once in its best view: diagrams for flows and relationships, tables for structured cases and comparisons, plain prose for intent and causal logic, and lists only for genuine parallel items. Do not repeat what prose, diagrams or tables already cover in a separate summary list.
+- Write plain, complete sentences with clear subjects rather than dense telegraphic jargon or flat bullet dumps.
 
 ### Background, rationale and precision
 

@@ -132,7 +132,7 @@ Determine which technologies to use based on the requirements and technical dire
 
 Deliver the confirmed global direction and roadmap before dependent design:
 - `issue.md`: work definition, group split, and Design Alignment Roadmap.
-- `technical.md` (macro sections): the settled boundaries, ownership, flows, and directional choices above, meeting [Approved basis and decision rationale](TECHNICAL-MODEL.md#approved-basis-and-decision-rationale) and [Macro runtime and collaboration model](TECHNICAL-MODEL.md#macro-runtime-and-collaboration-model).
+- `technical.md` (macro sections): the settled boundaries, ownership, flows, and directional choices above, meeting [Approved basis and decision rationale](TECHNICAL-MODEL.md#approved-basis-and-decision-rationale), [Macro runtime and collaboration model](TECHNICAL-MODEL.md#macro-runtime-and-collaboration-model), and [Document integration and readability](TECHNICAL-MODEL.md#document-integration-and-readability).
 
 Keep macro confirmation and writes focused on establishing clear group boundaries and direction. Use concrete details from background proposals to verify feasibility, and let each group's micro design develop its implementation-ready data structures, interface contracts, and failure handling.
 
@@ -157,6 +157,7 @@ Confirm and write the complete closed-loop group (`technical/<group>.md`, or the
 - [Micro object and collaboration model](TECHNICAL-MODEL.md#micro-object-and-collaboration-model)
 - [Complete data-structure definitions](TECHNICAL-MODEL.md#complete-data-structure-definitions)
 - [Complete interface contracts](TECHNICAL-MODEL.md#complete-interface-contracts)
+- [Document integration and readability](TECHNICAL-MODEL.md#document-integration-and-readability)
 
 ## Document organization
 

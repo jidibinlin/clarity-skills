@@ -114,23 +114,21 @@ Each group's internal test plan covers its operations, state transitions and fai
 
 ## Document integration and readability
 
-Integrate the current design into canonical sections, readable without reconstructing a conversation or amendment diary.
+Integrate the current design into canonical sections so a reader can verify it without reconstructing a conversation or work diary.
 
-- Keep context, decisive rationale and relevant verification outcomes beside the decisions they explain.
-- Resolved choices are not presented as undecided.
-
-References use file-level links. Identify specific functions or sections by name; do not use line numbers or line-based links.
+- Keep key rules, constraints, rationale and relevant verification outcomes inside the flows, contracts or decisions they explain.
+- State each rule or boundary once in its best view: diagrams for structure, order and state; tables for matrices and comparisons; plain prose for intent and causal logic; lists only for genuine parallel items. Reference shared points instead of repeating them across sections.
+- Present resolved choices as current design, not undecided options or amendment history.
+- Use file-level links and identify specific symbols or sections by name; do not use line numbers or line-based links.
 
 ### Anti-patterns
 
 | Anti-pattern | Appropriate treatment |
 | --- | --- |
-| A "Current verification boundaries" chapter listing test names, PASS counts, durations, build or lint results | Omit the report from the model. Keep only findings that justify a current design choice, beside that choice with a concise evidence reference. |
-| "Synced main, rebased, resolved conflicts, reran checks" | Keep repository operations out of the design. If an upstream contract changed, describe its current effect on the target instead. |
-| "First inspected X, then ran probe Y, then found Z" | State the relevant baseline capability and its consequence for the chosen design, not the investigation chronology. |
-| Repeated "not real RPC/database/end-to-end verification" disclaimers | Preserve actual guarantee limits or unresolved feasibility beside the affected contract, and substitutions beside the planned flow. Report limits of performed checks with the review evidence. |
-| Step-by-step pseudocode, local variable names, internal helper flags or log literals in interface comments | Define boundary invariants, ordering constraints and failure semantics; put collaboration order in sequences and failure paths in matrices instead of repeating them as pseudocode. |
-| Dense, semicolon-chained paragraphs or coined shorthand jargon | Use plain, complete sentences, concrete behavior, short bullets and tables so a human reviewer can scan and verify the design without decoding abstractions. |
+| Detached or redundant list chapters (such as "Key points", "Constraints" or "Notes" sections that dump rules missing from the body or repeat what prose and diagrams already state) | Fold missing rules into their owning flow, contract or decision prose, and delete redundant restatements. |
+| Process diaries, investigation chronologies, Git operations, check-run reports or repeated verification disclaimers | Keep operational logs out of the model. Beside the affected decision or contract, state only the current baseline effect, guarantee limit or evidence that justifies the design; report check limits with review evidence. |
+| Step-by-step pseudocode, local variable names, internal helper flags or log literals in interface contracts | State boundary invariants, ordering constraints and failure semantics once in signatures, sequences or failure matrices, leaving function-body mechanics to the implementer. |
+| Dense semicolon-chained jargon paragraphs, or flat bullet dumps replacing causal explanation | Use plain, complete sentences with clear subjects for narrative and rationale, tables for structured cases and short bullets only for genuine parallel items. |
 
 ## Delivery criteria
 

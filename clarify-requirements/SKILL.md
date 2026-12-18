@@ -100,7 +100,9 @@ Apply progressive modeling within the assigned scope.
 
 Retain imposed technical constraints when they affect requirements. Leave realization choices to subsequent design.
 
-Confirm the macro overview before advancing to micro groups and their open decisions.
+### Macro output
+
+Confirm and write the macro overview before advancing to micro groups and their open decisions, meeting [Scope and domain meaning](REQUIREMENTS-MODEL.md#scope-and-domain-meaning), [Integration and readability](REQUIREMENTS-MODEL.md#integration-and-readability), and [Mermaid views and evidence](REQUIREMENTS-MODEL.md#mermaid-views-and-evidence).
 
 ## Micro requirements
 
@@ -114,7 +116,9 @@ Apply progressive modeling within each closed-loop group.
 
 **Confirmation unit:** Confirm the whole group, not individual rules or exceptions.
 
-Revisit the macro requirements model when group clarification changes the overall understanding. Reconcile affected groups before advancing to dependent requirements.
+### Micro output
+
+Confirm and write the complete closed-loop group, meeting [Coherent domain flows](REQUIREMENTS-MODEL.md#coherent-domain-flows) (including [Integration and readability](REQUIREMENTS-MODEL.md#integration-and-readability) and [Background, rationale and precision](REQUIREMENTS-MODEL.md#background-rationale-and-precision)). Revisit the macro requirements model when group clarification changes the overall understanding, and reconcile affected groups before advancing to dependent requirements.
 
 ## Write confirmed model content
 
