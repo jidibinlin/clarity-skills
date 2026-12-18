@@ -128,11 +128,13 @@ Trace required scenarios through owners, state and core interactions.
 
 Determine which technologies to use based on the requirements and technical direction.
 
-Use the applicable sections of
-[TECHNICAL-MODEL.md](TECHNICAL-MODEL.md) as clarification prompts, especially
-[Macro runtime and collaboration model](TECHNICAL-MODEL.md#macro-runtime-and-collaboration-model).
+### Macro output
 
-Confirm the macro basis before dependent design.
+Deliver the confirmed global direction and roadmap before dependent design:
+- `issue.md`: work definition, group split, and Design Alignment Roadmap.
+- `technical.md` (macro sections): the settled boundaries, ownership, flows, and directional choices above, meeting [Approved basis and decision rationale](TECHNICAL-MODEL.md#approved-basis-and-decision-rationale) and [Macro runtime and collaboration model](TECHNICAL-MODEL.md#macro-runtime-and-collaboration-model).
+
+Keep macro confirmation and writes focused on establishing clear group boundaries and direction. Use concrete details from background proposals to verify feasibility, and let each group's micro design develop its implementation-ready data structures, interface contracts, and failure handling.
 
 ## Micro design
 
@@ -148,8 +150,9 @@ Apply progressive modeling within the group. Turn the current macro model into i
 - Consider data definitions and sequences together. Choose the starting point based on the design problem.
 - Align key decisions, invariants and failure boundaries with diagrams and tables first; present the complete declarations and contracts when confirming the group for writing.
 
-During clarification, use the applicable sections of
-[TECHNICAL-MODEL.md](TECHNICAL-MODEL.md) as prompts, especially:
+### Micro output
+
+Confirm and write the complete closed-loop group (`technical/<group>.md`, or the corresponding sections of `technical.md` for simple scopes), meeting the applicable sections of [TECHNICAL-MODEL.md](TECHNICAL-MODEL.md), especially:
 
 - [Micro object and collaboration model](TECHNICAL-MODEL.md#micro-object-and-collaboration-model)
 - [Complete data-structure definitions](TECHNICAL-MODEL.md#complete-data-structure-definitions)
