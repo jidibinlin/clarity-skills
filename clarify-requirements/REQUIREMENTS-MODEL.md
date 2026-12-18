@@ -26,11 +26,11 @@ Keep the model a clean current account that is understandable without the conver
 
 Background and rationale are proportionate to what the reader needs to understand the decision. Consequential choices have their actual basis and relevant constraints, with accessible source references where needed. Facts, preferences and decisions are distinguishable. Numbers, conditions and exceptions retain their intended meaning.
 
-## Mermaid views and evidence
+## Visual views and evidence
 
-Mermaid views explain material flows, relationships and scope. They agree with the prose, distinguish changed and preserved behavior, make external responsibilities clear, and reflect actual rules across normal and exceptional paths.
+Visual views (Mermaid by default, with static SVG or self-contained HTML previews when layout or interaction requires them) explain material flows, relationships, scope and UI behavior. They agree with the prose, distinguish changed and preserved behavior, make external responsibilities clear, and reflect actual rules across normal and exceptional paths.
 
-`diagramming` owns diagramming conventions and verification; preserve verification evidence alongside the model.
+`diagramming` owns visual conventions and verification; preserve verification evidence alongside the model.
 
 ## Authorization and evidence validity
 

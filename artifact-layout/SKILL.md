@@ -54,8 +54,10 @@ Create only what the chosen route needs.
 ├── requirements.md
 ├── architecture.md
 ├── technical.md
-└── technical/
-    └── <group>.md
+├── technical/
+│   └── <group>.md
+└── assets/
+    └── <name>.svg | <name>.html
 ```
 
 A later change uses its own work folder and links the affected specifications.
@@ -68,6 +70,7 @@ A technical scope may use linked `technical/<group>.md` parts when it spans mult
 | --- | --- |
 | `issue.md` | Work definition and navigation: objective, scope, checkout, route and source links. Holds the Design Alignment Roadmap when present. |
 | Model files | Current integrated specifications, with rationale beside the decisions it explains. |
+| `assets/` | Optional confirmed visual attachments (`.svg` diagrams or self-contained `.html` previews) linked from model files; never a substitute for canonical Markdown specifications. |
 
 Assign one writer per file at a time; other participants return proposals or reports to that writer. Use relative artifact links and repository-relative code paths, naming other checkouts explicitly.
 

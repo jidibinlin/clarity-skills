@@ -36,7 +36,7 @@ When presenting multiple findings or relaying a subagent's report to the human, 
 
 ### Explain with diagrams first
 
-When a subject has structure, relationships, flow, sequence, state or other visual organization, prefer a diagram as the primary explanation. Use tables to compare alternatives, and use prose for context, rationale, implications and details that a diagram cannot carry.
+When a subject has structure, relationships, flow, sequence, state, layout or other visual organization, prefer a diagram as the primary explanation. Use tables to compare alternatives, and use prose for context, rationale, implications and details that a diagram cannot carry.
 
 Read and follow the registered `diagramming` skill before authoring or updating diagrams.
 

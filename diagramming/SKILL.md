@@ -1,11 +1,11 @@
 ---
 name: diagramming
-description: Use when authoring, updating or reviewing Mermaid diagrams to choose views, apply semantic colors and visual hierarchy, and keep diagrams readable across themes.
+description: Use when authoring, updating or reviewing diagrams and visual previews (Mermaid, static SVG, or self-contained HTML) to choose views, apply semantic colors and visual hierarchy, and keep visuals readable across themes.
 ---
 
 # Diagramming
 
-Author, refine and review Mermaid diagrams so structure, relationships, flow, sequence, state and boundaries are clear at a glance.
+Author, refine and review visual models so structure, relationships, flow, sequence, state, layout and boundaries are clear at a glance.
 
 ## Choose the right view
 
@@ -18,7 +18,11 @@ Author, refine and review Mermaid diagrams so structure, relationships, flow, se
 | Entity relationships and cardinality | Mermaid `erDiagram` |
 | System structure, layers and topology | Mermaid `flowchart` with `subgraph` boundaries; `block-beta` when supported |
 | Cloud services, resources and deployment groups | Mermaid `architecture-beta`; fall back to styled `flowchart` with `subgraph` boundaries when renderer support is limited |
+| Spatial layout, geometry, coordinates, packet or memory structure | Static SVG (only when Mermaid cannot express the geometry) |
+| UI layout, responsive structure or interactive state preview | Self-contained HTML preview (only when text, Mermaid and static SVG cannot show layout or interaction clearly) |
 | Benefits, costs and constraints | Comparison table |
+
+Prefer Mermaid for relational diagrams because it lays out automatically and diffs cleanly. Escalate to static SVG only for geometry or spatial layout, and to self-contained HTML only for UI layout or interactive state previews.
 
 ## Use color and visual hierarchy for meaning
 
@@ -34,6 +38,19 @@ Author, refine and review Mermaid diagrams so structure, relationships, flow, se
 - **`sequenceDiagram`:** Group participants by process, service or trust boundary with `box rgba(...) <Boundary>`. Highlight distinct phases—such as normal flow, asynchronous work or failure and recovery paths—with `rect rgba(...)` blocks and `alt`/`opt` branches.
 - **Views with narrower styling support (`erDiagram`, `block-beta`, `architecture-beta`):** Rely on clear grouping, naming and cardinality. When color-coded semantic separation is central to understanding, prefer a styled `flowchart` with `subgraph` boundaries.
 
+## Static SVG diagrams
+
+- **Keep SVG static and self-contained:** Set an explicit `viewBox` (typically width `<= 1000` with readable body-sized labels) and leave clear spacing so labels never overlap or clip. Do not use `<script>`, animations, `<foreignObject>` or external `href`, font or image links.
+- **Keep colors portable across viewers:** Explicitly pair `fill`, `stroke` and high-contrast text `color` using a restrained semantic palette. Do not paint a solid page background or rely on client-only CSS variables in durable `.svg` files.
+- **Match the delivery form to the viewer:** In durable Markdown documents, save the diagram as a workspace asset (such as `assets/<name>.svg`) and link it with relative Markdown image syntax (`![Caption](assets/<name>.svg)`) so GitHub, editors and browsers render it instead of raw XML. Use inline `svg` fenced blocks only in live chat when the active client renders them.
+
+## Self-contained HTML previews
+
+- **Keep Markdown as the sole authority:** HTML previews illustrate UI layout, visual hierarchy or interactive state transitions for human alignment. Never hide business rules, state invariants or interface contracts inside HTML, CSS or JS; state them completely in the owning Markdown specification.
+- **Keep previews lightweight and offline:** Use one self-contained `.html` file with inline CSS and minimal inline JS for the states under review. Do not load external CDNs, remote fonts, frameworks or build steps, and do not turn a visual preview into premature production code.
+- **Keep raw HTML out of Markdown:** Do not paste raw HTML markup into Markdown documents or chat prose. In live chat, display the standalone `.html` file through the active client's embedded preview when supported (such as `<iframe>`), or share its path. In durable documents, link it with a relative Markdown link (`[Preview](assets/<name>.html)`).
+- **Keep unconfirmed previews out of model commits:** Write an unconfirmed interactive preview to a temporary path outside the confirmed model commit. Move confirmed previews into workspace `assets/<name>.html` and commit them together with the confirmed write.
+
 ## Keep diagrams readable
 
 - Answer one visual question or abstraction level per diagram; split dense views instead of crowding everything onto one canvas.
@@ -42,5 +59,5 @@ Author, refine and review Mermaid diagrams so structure, relationships, flow, se
 
 ## Verify and review
 
-- **Authoring:** Prefer the agent-provided Mermaid tool to render and visually inspect diagrams for layout, overlap, clipping and color contrast. If no Mermaid tool is available, verify source syntax and semantics directly and report the limit rather than searching for Chrome or a separate Mermaid MCP. Explain key implications alongside the diagram.
-- **Independent review:** Inspect rendered views against the model and this skill; if no Mermaid tool is available, verify source syntax and semantics and note the limit without blocking `Pass`. Block `Pass` only for semantic inaccuracy, unreadable contrast or missing distinctions that obscure meaning—not for subjective color taste or minor styling preferences.
+- **Authoring:** Prefer available rendering or browser tools to visually inspect Mermaid, SVG or HTML outputs for layout, overlap, clipping, color contrast and interactive states. If no rendering tool is available, verify source syntax, coordinates, contrast and semantics directly and report the limit rather than searching for a separate renderer. Explain key implications alongside the visual.
+- **Independent review:** Inspect rendered views (or source when no renderer is available) against the model, `artifact-layout` and this skill; note missing rendering tools without blocking `Pass`. Verify that SVG and HTML attachments agree with the Markdown specification and do not hide authoritative rules. Block `Pass` only for semantic inaccuracy, hidden unstated rules, unreadable contrast or missing distinctions that obscure meaning—not for subjective color taste or minor styling preferences.

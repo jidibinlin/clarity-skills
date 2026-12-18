@@ -96,13 +96,13 @@ Apply progressive modeling within the assigned scope.
 - Identify the main actors, core concepts and end-to-end business flow.
 - Distinguish required changes from preserved behavior and exclusions.
 - State the compatibility stance explicitly (whether backward compatibility is required or direct breaking replacement is allowed, and why).
-- Use Mermaid views where they help explain the overall flow and relationships.
+- Use visual views (Mermaid by default, or other views per `diagramming` when layout or interaction requires them) where they help explain the overall flow, relationships or UI structure.
 
 Retain imposed technical constraints when they affect requirements. Leave realization choices to subsequent design.
 
 ### Macro output
 
-Confirm and write the macro overview before advancing to micro groups and their open decisions, meeting [Scope and domain meaning](REQUIREMENTS-MODEL.md#scope-and-domain-meaning), [Integration and readability](REQUIREMENTS-MODEL.md#integration-and-readability), and [Mermaid views and evidence](REQUIREMENTS-MODEL.md#mermaid-views-and-evidence).
+Confirm and write the macro overview before advancing to micro groups and their open decisions, meeting [Scope and domain meaning](REQUIREMENTS-MODEL.md#scope-and-domain-meaning), [Integration and readability](REQUIREMENTS-MODEL.md#integration-and-readability), and [Visual views and evidence](REQUIREMENTS-MODEL.md#visual-views-and-evidence).
 
 ## Micro requirements
 
