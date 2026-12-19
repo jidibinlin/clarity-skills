@@ -8,6 +8,9 @@ Use these criteria to author and review the technical model.
 
 ## Purpose and completeness
 
+Write the technical model as a human-readable design document first, and as an implementation basis second.
+Express complex behavior through structure, states, flows and sequences so a human reader can understand and review the design without mentally executing code.
+
 Settle consequential design choices within scope.
 Keep the model at the design level, and leave routine internal mechanics to implementation.
 Specify exact timing, ordering or internal steps only when correctness depends on them.
@@ -99,17 +102,17 @@ Data definitions, including internal types, are presented in fenced code blocks.
 
 - Key data structures, state semantics and creation/update/consumption lifecycles are clear.
 - Define public and interface data structures, plus internal types that represent key module state, stored data or cross-boundary contracts. Leave routine local helper structs and temporary implementation state to the implementer.
+- Model lifecycle transitions as states and flows rather than explaining chains of interacting internal flags in prose.
 
 ## Complete interface contracts
 
 Interfaces are presented as concrete callable signatures or native protocol declarations in fenced code blocks.
 
-- Cover public, cross-module, cross-owner and protocol boundaries. Leave private helper splits to the implementer.
+- Cover public, cross-module, cross-owner and protocol boundaries. Leave private helper splits and internal parsing, validation or rollback helpers to the implementer.
 - Behavior for callers and implementers is clear, including preconditions, state effects, success and consequential errors.
 - Inputs, results, ownership and lifetime are defined.
 - Completion, concurrency and applicable compatibility or quantitative constraints are explicit.
-- State boundary contracts, invariants and non-obvious collaborator semantics once in their best view (signatures for contracts, sequences for order, tables for failure boundaries); leave function-body control flow, local names and internal helper flags to the implementer.
-- Put cross-participant step order in sequence diagrams, not numbered method-body steps under interface signatures.
+- Completeness belongs to the whole model, not to long method-body narratives under each signature. Put multi-step lifecycles, state transitions and cross-actor flows into state, flow or sequence diagrams (following `diagramming`), and state only the boundary contract, preconditions, state effects and key invariants under the signatures.
 
 ## Test plans
 
@@ -133,7 +136,7 @@ Integrate the current design into canonical sections so a reader can verify it w
 | --- | --- |
 | Detached or redundant list chapters (such as top-level rule lists, "Key points", "Constraints" or "Notes" that repeat downstream sections or pull micro details into macro docs) | Fold missing rules into their owning section, move micro details to their owning group, and delete redundant restatements. |
 | Process diaries, investigation chronologies, Git operations, check-run reports or repeated verification disclaimers | Keep operational logs out of the model. Beside the affected decision or contract, state only the current baseline effect, guarantee limit or evidence that justifies the design; report check limits with review evidence. |
-| Implementation details in the model: step-by-step pseudocode, private helper splits, local variables, internal helper flags, log literals, or private fields and internal call expressions from existing code | State boundary contracts, invariants, critical ordering and failure semantics in signatures, sequences or tables. Leave routine internal mechanics to the implementer. |
+| Implementation details in the model: narrating function bodies (numbered or prose), explaining interacting internal flags instead of states, listing private helpers, or copying private fields and internal call expressions | Lift lifecycles, branching and coordination into state, flow or sequence diagrams (following `diagramming`), keep only boundary contracts and invariants in prose or tables, and leave routine internal mechanics to the implementer. |
 | Overloaded units: semicolon-chained paragraphs, dense bullets or giant table cells packing multiple scenarios, branches, numbered sub-steps or text-only patches | Use diagrams for flows, states and collaboration. Keep tables to one scenario or rule per row with concise cells. Use plain short prose for rationale and short bullets only for parallel items. |
 
 ## Delivery criteria
