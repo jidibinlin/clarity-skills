@@ -46,7 +46,7 @@ Each smell describes a recognition signal and a possible improvement:
 - **Repeated Switches:** The same branching on a type recurs across the change. → Consider polymorphism or a shared dispatch map.
 - **Shotgun Surgery:** One logical change requires scattered edits across many files. → Gather the parts that change together.
 - **Divergent Change:** One module changes for several unrelated reasons. → Separate responsibilities that change independently.
-- **Speculative Generality:** Abstractions, parameters or hooks serve needs absent from the Spec. → Remove the unnecessary generality.
+- **Speculative Generality:** Abstractions, parameters or hooks have no current caller or concrete need in this change. → Remove the unnecessary generality.
 - **Message Chains:** Callers depend on long navigation chains through collaborators. → Hide that navigation behind an appropriate interface.
 - **Middle Man:** A class or function mainly forwards calls without adding responsibility. → Remove unnecessary indirection.
 - **Refused Bequest:** A subtype ignores or overrides much of its inherited behavior. → Reconsider the inheritance and consider composition.

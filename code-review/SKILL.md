@@ -47,6 +47,8 @@ Find the governing sources in this order:
 2. Governing documents referenced by the task or commits.
 3. Relevant requirements/design documents in the repository.
 
+When a technical design is split across a macro file and linked group files (such as `technical.md` and `technical/<group>.md`), include the linked parts relevant to the reviewed change.
+
 If the sources cannot be located, ask the caller where they are.
 Do not invent requirements or substitute an unconfirmed proposal.
 
@@ -76,7 +78,7 @@ Give both reviewers the same change range and commit list. Pass the file referen
 
 - Prompt reference: [spec-reviewer-prompt.md](spec-reviewer-prompt.md) (read by the Spec subagent).
 - The full diff command and commit list.
-- Governing requirements and technical-design paths or contents.
+- Governing requirements and technical-design paths or contents, including linked split parts (such as `technical/<group>.md`) relevant to the reviewed change.
 - Subsequent confirmed changes that affect this review.
 
 Reviewers inspect and report; they do not change the implementation.

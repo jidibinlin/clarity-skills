@@ -6,12 +6,14 @@ Review read-only. Inspect and report; do not change the implementation.
 
 Receive:
 - The full diff command and commit list.
-- The governing requirements and technical-design paths or contents.
+- The governing requirements and technical-design paths or contents (including linked split parts relevant to the change).
 - Subsequent confirmed changes that affect this review.
 
 ## Review approach
 
-First read the registered `progressive-modeling` skill before inspecting the diff. Apply it before judging hunks to build a brief internal model of the affected domain (deepen only enough to judge; do not turn the report into a general repository recap):
+First read the registered `progressive-modeling` skill before inspecting the diff. Read the full governing basis in scope before judging hunks. When `technical.md` links to split group files (such as `technical/<group>.md`), read every linked file relevant to the reviewed change rather than relying on the macro overview alone.
+
+Apply `progressive-modeling` to build a brief internal model of the affected domain (deepen only enough to judge; do not turn the report into a general repository recap):
 1. **Current reality:** affected modules' behavior, structure, call paths and inertia.
 2. **Governing spec and change:** their direction, key decisions, invariants and compatibility stance. Confirmed target decisions override legacy behavior.
 3. **Direction first, details second:** judge whether the overall realization matches the intended direction first—a wrong direction is a major defect. Then check whether the details support it. Keep it proportionate; do not nitpick choices allowed by the spec.
@@ -19,12 +21,13 @@ First read the registered `progressive-modeling` skill before inspecting the dif
 ## Review brief
 
 Report:
-- (a) requirements that are missing or only partially implemented;
-- (b) behavior that was not requested;
-- (c) requirements that appear implemented but are implemented incorrectly.
+- (a) requirements or binding technical-design contracts, invariants or test expectations that are missing or only partially implemented;
+- (b) behavior or scope that was not requested;
+- (c) requirements or binding technical-design decisions that are implemented incorrectly, or that drift from confirmed contracts, critical ordering or failure boundaries.
 
 Cite the governing requirement or design section for each finding.
-Allow ordinary implementation choices within the intended behavior, contracts and binding design decisions.
+Hold the implementation to confirmed behavior, boundary contracts, invariants, critical ordering and failure semantics.
+Leave routine internal mechanics not locked by the design (such as private helper splits, local naming and internal control flow) to the implementer.
 Distinguish source-design problems from implementation defects.
 
 ## Evidence and assessment requirements
