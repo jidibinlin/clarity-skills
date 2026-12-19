@@ -20,7 +20,12 @@ Cross-check the full file tree, declarations and interfaces against those traces
 
 Inspect diagrams against `diagramming` alongside supporting source and feasibility evidence. Compare the limited macro-flow plan with project test facilities, participants and expected outcomes. Distinguish planned tests from checks already performed.
 
-Compare the definitions and flows presented for human confirmation with the current model; ensure integration preserved their concrete content. Check progressive agreement and prior confirmation of written content. Preserve the approved target's authority over legacy code, and leave ordinary implementation choices (internal control flow, local names, helper flags or log literals) to the implementer—do not require step-by-step pseudocode when boundary contracts, invariants and failure paths are complete.
+Compare the definitions and flows presented for human confirmation with the current model; ensure integration preserved their concrete content. Check progressive agreement and prior confirmation of written content. Preserve the approved target's authority over legacy code.
+
+Keep review at the design level:
+- Leave routine internal mechanics (private helper splits, local variables, internal flags and ordinary control flow) to the implementer.
+- When reporting a concurrency or failure gap, ask for a clear invariant, critical ordering or failure boundary instead of routine implementation steps.
+- Flag sections that transcribe routine implementation pseudocode, or pack complex flows or multiple scenarios into dense bullets or giant table cells.
 
 ## Report and reassess
 

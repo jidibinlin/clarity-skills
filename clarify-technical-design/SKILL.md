@@ -132,7 +132,11 @@ Determine which technologies to use based on the requirements and technical dire
 
 Deliver the confirmed global direction and roadmap before dependent design:
 - `issue.md`: work definition, group split, and Design Alignment Roadmap.
-- `technical.md` (macro sections): the settled boundaries, ownership, flows, and directional choices above, meeting [Approved basis and decision rationale](TECHNICAL-MODEL.md#approved-basis-and-decision-rationale), [Macro runtime and collaboration model](TECHNICAL-MODEL.md#macro-runtime-and-collaboration-model), and [Document integration and readability](TECHNICAL-MODEL.md#document-integration-and-readability).
+- `technical.md` (macro sections): the settled boundaries, ownership, flows, and directional choices above, meeting [Purpose and completeness](TECHNICAL-MODEL.md#purpose-and-completeness), [Approved basis and decision rationale](TECHNICAL-MODEL.md#approved-basis-and-decision-rationale), [Macro runtime and collaboration model](TECHNICAL-MODEL.md#macro-runtime-and-collaboration-model), and [Document integration and readability](TECHNICAL-MODEL.md#document-integration-and-readability).
+
+Before drafting the macro output, re-read those listed sections of [TECHNICAL-MODEL.md](TECHNICAL-MODEL.md) (even if read earlier in the session).
+
+Before presenting the complete macro draft to the human, run a behind-the-scenes editorial check with a reusable general-purpose subagent (not a code reviewer or codebase scout). Pass [editorial-check-prompt.md](editorial-check-prompt.md) through the registered `clarify-technical-design` skill on first dispatch (the author does not need to read it) and retain its conversation reference. That subagent only reports findings; reshape the draft yourself and re-check with the same subagent until it returns `Clean`, then present the draft to the human.
 
 Keep macro confirmation and writes focused on establishing clear group boundaries and direction. Use concrete details from background proposals to verify feasibility, and let each group's micro design develop its implementation-ready data structures, interface contracts, and failure handling.
 
@@ -154,10 +158,15 @@ Apply progressive modeling within the group. Turn the current macro model into i
 
 Confirm and write the complete closed-loop group (`technical/<group>.md`, or the corresponding sections of `technical.md` for simple scopes), meeting the applicable sections of [TECHNICAL-MODEL.md](TECHNICAL-MODEL.md), especially:
 
+- [Purpose and completeness](TECHNICAL-MODEL.md#purpose-and-completeness)
 - [Micro object and collaboration model](TECHNICAL-MODEL.md#micro-object-and-collaboration-model)
 - [Complete data-structure definitions](TECHNICAL-MODEL.md#complete-data-structure-definitions)
 - [Complete interface contracts](TECHNICAL-MODEL.md#complete-interface-contracts)
 - [Document integration and readability](TECHNICAL-MODEL.md#document-integration-and-readability)
+
+Before drafting each group output, re-read those listed sections of [TECHNICAL-MODEL.md](TECHNICAL-MODEL.md) (even if read earlier in the session).
+
+Before presenting the complete group draft to the human, run a behind-the-scenes editorial check with the same reusable general-purpose subagent (not a code reviewer or codebase scout). Reuse its conversation channel without repeating `editorial-check-prompt.md` (or pass it through the registered `clarify-technical-design` skill on first dispatch if none exists yet). Reshape any flagged issues yourself while preserving correctness-critical invariants and ordering, and re-check with that same subagent until it returns `Clean`.
 
 ## Document organization
 
@@ -199,7 +208,8 @@ The leader organizes this whole-model stage and repairs findings across the comp
 - Dispatch an independent reviewer with the complete model (including all linked parts), its sources and confirmation evidence, and retain its reviewer reference. Pass [reviewer-prompt.md](reviewer-prompt.md) as a prompt reference for the reviewer to read directly; the leader does not need to read it.
 - Keep the same reviewer through all follow-ups and reassessments by continuing its supported conversation channel rather than dispatching a fresh reviewer. Start a new reviewer only if the original reviewer session is unavailable (for example, after resuming in a new session), and pass the prior review conversations and decisions.
 - When review results return, read and follow `review-triage` to verify findings, resolve false positives or over-defensive blocking claims directly with the original reviewer through its conversation channel, and produce a filtered report of genuinely useful items.
-- When findings remain after filtering, present the filtered report in full (without compressing surviving findings into a terse checklist) alongside proposed repairs or decision options.
+- When findings remain after filtering, present the full filtered report alongside proposed repairs or decision options. Do not compress surviving findings into a terse checklist.
+- Before drafting review repairs, re-read [Purpose and completeness](TECHNICAL-MODEL.md#purpose-and-completeness) and [Document integration and readability](TECHNICAL-MODEL.md#document-integration-and-readability) (even if read earlier in the session). Keep repairs at the design level, and do not limit patches to appending text. When a repair adds or changes flow, state or concurrency rules, update or add the owning diagram or table instead of stacking branches onto existing bullets. Before presenting review repairs to the human, pass the patched sections to the same reusable general-purpose subagent for an editorial check, reshape any flagged issues yourself, and re-check until it returns `Clean`.
 - After human confirmation of review repairs—or of changes requested during final human approval—follow [Write confirmed model content](#write-confirmed-model-content) and return the updated model to the same reviewer through its conversation channel, supplying the previous and current review commit IDs for versioned work. If the first review predates version control, see **Inspect versions during review** in `artifact-layout`.
 - Obtain final human approval once the review passes with no remaining findings, or after the human resolves any remaining contested findings without model edits.
 

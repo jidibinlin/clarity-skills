@@ -9,7 +9,9 @@ Use these criteria to author and review the technical model.
 ## Purpose and completeness
 
 Settle consequential design choices within scope.
-Leave ordinary implementation choices to the implementing model.
+Keep the model at the design level, and leave routine internal mechanics to implementation.
+Specify exact timing, ordering or internal steps only when correctness depends on them.
+If an edge case requires complex internal workarounds, simplify the design boundary while keeping requirements and correctness intact.
 
 - Resolve structure, representations, algorithms, contracts, coordination and failure handling.
 - Include a complete file-responsibility tree.
@@ -96,15 +98,18 @@ Micro views describe complete behavior within closed-loop groups.
 Data definitions, including internal types, are presented in fenced code blocks.
 
 - Key data structures, state semantics and creation/update/consumption lifecycles are clear.
+- Define public and interface data structures, plus internal types that represent key module state, stored data or cross-boundary contracts. Leave routine local helper structs and temporary implementation state to the implementer.
 
 ## Complete interface contracts
 
 Interfaces are presented as concrete callable signatures or native protocol declarations in fenced code blocks.
 
+- Cover public, cross-module, cross-owner and protocol boundaries. Leave private helper splits to the implementer.
 - Behavior for callers and implementers is clear, including preconditions, state effects, success and consequential errors.
 - Inputs, results, ownership and lifetime are defined.
 - Completion, concurrency and applicable compatibility or quantitative constraints are explicit.
 - State boundary contracts, invariants and non-obvious collaborator semantics once in their best view (signatures for contracts, sequences for order, tables for failure boundaries); leave function-body control flow, local names and internal helper flags to the implementer.
+- Put cross-participant step order in sequence diagrams, not numbered method-body steps under interface signatures.
 
 ## Test plans
 
@@ -118,6 +123,7 @@ Integrate the current design into canonical sections so a reader can verify it w
 
 - Keep key rules, constraints, rationale and relevant verification outcomes inside the flows, contracts or decisions they explain.
 - State each rule or boundary once in its best view: diagrams for structure, order and state; tables for matrices and comparisons; plain prose for intent and causal logic; lists only for genuine parallel items. Reference shared points instead of repeating them across sections.
+- Do not narrate diagrams step by step in prose or bullets. Use surrounding prose only for intent, invariants or rationale that the diagram does not already show.
 - Present resolved choices as current design, not undecided options or amendment history.
 - Use file-level links and identify specific symbols or sections by name; do not use line numbers or line-based links.
 
@@ -125,10 +131,10 @@ Integrate the current design into canonical sections so a reader can verify it w
 
 | Anti-pattern | Appropriate treatment |
 | --- | --- |
-| Detached or redundant list chapters (such as "Key points", "Constraints" or "Notes" sections that dump rules missing from the body or repeat what prose and diagrams already state) | Fold missing rules into their owning flow, contract or decision prose, and delete redundant restatements. |
+| Detached or redundant list chapters (such as top-level rule lists, "Key points", "Constraints" or "Notes" that repeat downstream sections or pull micro details into macro docs) | Fold missing rules into their owning section, move micro details to their owning group, and delete redundant restatements. |
 | Process diaries, investigation chronologies, Git operations, check-run reports or repeated verification disclaimers | Keep operational logs out of the model. Beside the affected decision or contract, state only the current baseline effect, guarantee limit or evidence that justifies the design; report check limits with review evidence. |
-| Step-by-step pseudocode, local variable names, internal helper flags or log literals in interface contracts | State boundary invariants, ordering constraints and failure semantics once in signatures, sequences or failure matrices, leaving function-body mechanics to the implementer. |
-| Dense semicolon-chained jargon paragraphs, or flat bullet dumps replacing causal explanation | Use plain, complete sentences with clear subjects for narrative and rationale, tables for structured cases and short bullets only for genuine parallel items. |
+| Implementation details in the model: step-by-step pseudocode, private helper splits, local variables, internal helper flags, log literals, or private fields and internal call expressions from existing code | State boundary contracts, invariants, critical ordering and failure semantics in signatures, sequences or tables. Leave routine internal mechanics to the implementer. |
+| Overloaded units: semicolon-chained paragraphs, dense bullets or giant table cells packing multiple scenarios, branches, numbered sub-steps or text-only patches | Use diagrams for flows, states and collaboration. Keep tables to one scenario or rule per row with concise cells. Use plain short prose for rationale and short bullets only for parallel items. |
 
 ## Delivery criteria
 

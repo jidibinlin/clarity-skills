@@ -52,8 +52,8 @@ When presenting Markdown document content or section drafts for human review, re
 
 In human-facing explanations and written documents, clarity overrides terse or telegraphic brevity.
 
-- Use natural, complete sentences with clear subjects ("who does what, and when"). Do not pack multiple rules into one semicolon-chained paragraph.
-- Place key rules, conditions and constraints directly in their owning section or prose. Use lists for genuine parallel items and tables for comparisons or matrices—do not use a detached list section to dump points omitted from the body or to repeat what the body, diagrams or tables already state.
+- Use natural, complete sentences with clear subjects ("who does what, and when"). Do not pack multiple rules or numbered sub-steps into one semicolon-chained paragraph, bullet or table cell.
+- Place key rules, conditions and constraints directly in their owning section or prose. Use lists for genuine parallel items and tables for comparisons or matrices (one item or scenario per row so cells stay concise). Do not use a detached list section to dump omitted points or repeat what the body, diagrams or tables already state.
 - Use standard engineering terms and concrete behavior instead of coined compressed jargon.
 
 ### Build creatively on facts
