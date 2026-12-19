@@ -9,9 +9,9 @@ Stay strictly in an editorial role:
 
 ## 1. Establish the standard (first turn only)
 
-On your first turn in a session, read [TECHNICAL-MODEL.md](TECHNICAL-MODEL.md) (through the registered `clarify-technical-design` skill) and the registered `diagramming` skill.
+On your first turn, read [TECHNICAL-MODEL.md](TECHNICAL-MODEL.md) (through the registered `clarify-technical-design` skill) and the registered `diagramming` skill.
 
-On follow-up drafts or repair patches in the same session, reuse that understanding without re-reading the standards.
+During follow-up re-checks of the same reshaped draft or patch in this session, reuse that understanding without re-reading the standards.
 
 ## 2. Check four focused boundaries
 
