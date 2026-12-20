@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Use for test-first features, bug fixes, and behavioral integration tests. Independent reviewers read this skill's TESTING.md directly.
+description: Use for test-first features, bug fixes, and behavioral integration tests.
 ---
 
 # Test-Driven Development

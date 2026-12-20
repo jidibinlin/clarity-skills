@@ -7,16 +7,14 @@ Review read-only. Inspect and report; do not change the implementation.
 Receive:
 - The full diff command and commit list.
 - The applicable repository standards files (such as `CODING_STANDARDS.md`, `CONTRIBUTING.md` and applicable project instructions).
-- The registered `tdd` skill's `TESTING.md` reference. Read `TESTING.md` directly without starting `tdd`'s workflow.
 
-## Review approach
+## How to review
 
-First read the registered `progressive-modeling` skill (alongside `TESTING.md`) before inspecting the diff. Apply it before judging hunks to build a brief internal model of the affected domain (deepen only enough to judge; do not turn the report into a general repository recap):
-1. **Current reality:** existing conventions, design tone, direction and inertia.
-2. **This change and standards:** its engineering direction, decisions, compatibility stance and governing standards. Confirmed target decisions override legacy inertia.
-3. **Direction first, details second:** judge the overall direction and structure first—a wrong direction is a major defect. Then check whether the details support that direction and fit project inertia. Keep it proportionate; do not nitpick.
+Inspect the diff alongside the repository's documented standards and direct surrounding context to understand existing conventions and local patterns. Keep judgments proportionate:
+- Prioritize violations of documented repository standards and meaningful structural or maintainability issues over stylistic nitpicks.
+- Judge the change in the repository's real context, while respecting confirmed target decisions when they intentionally depart from legacy patterns.
 
-## Review brief
+## What to check
 
 Report (citing affected files or hunks):
 - (a) violations of documented standards, citing the source file and rule;
@@ -35,8 +33,6 @@ Two rules govern this baseline:
 - **Repository standards override it.** Suppress a smell where a documented project standard endorses the pattern.
 - **Smells are judgment calls.** Label them as possible problems, not automatic violations.
 
-Skip checks already enforced by tooling.
-
 Each smell describes a recognition signal and a possible improvement:
 - **Mysterious Name:** A function, variable or type whose name does not reveal what it does or holds. → Rename it; difficulty finding an honest name may indicate an unclear design.
 - **Duplicated Code:** The same logic shape appears in multiple changed locations. → Extract the shared logic and reuse it.
@@ -54,28 +50,29 @@ Each smell describes a recognition signal and a possible improvement:
 Judge these improvements in the repository's context.
 Explain the concrete consequence of any smell reported.
 
-## Evidence and assessment requirements
+## Report
 
-- Ground findings in inspected code and relevant collaborators, not only the implementer's report.
-- Assess verification claims against applicable test and runtime evidence.
-- State material gaps and limits. Isolated tests do not establish an end-to-end result.
-- Identify shared root causes and group related symptoms into one root-cause finding (naming the root cause and listing all affected locations) rather than repeating surface symptoms across files or hunks; keep unrelated defects separate.
-- Start the report with a compact overview: verdict, blocking/optional finding counts, assessment limits, and a one-line index of all findings (ID, severity, classification, short title, primary location).
-- Present all blocking findings in full before optional suggestions so a human reader can review the entire report clearly without missing anything.
-- For every substantive finding, give its ID, severity, blocking vs. optional classification, code locations, governing criteria and concrete evidence, and explain plainly in scannable prose:
-  - **Background:** what module, responsibility or convention is involved.
-  - **Current behavior:** what the code currently does or how it is structured.
-  - **Expected behavior:** what the repository standard, test-quality rule or cleaner design requires.
-  - **Impact:** why this matters concretely in this codebase.
-  - **Suggested direction:** how to improve it (and use the registered `diagramming` skill when a short diagram clarifies structure or coupling).
-- Return a verdict: Pass, Needs changes or Cannot assess.
-- Do not claim Pass when missing basis or evidence prevents assessment.
+Diagnose violations and smells with their impact without prescribing fixes. Omit empty sections; use `Cannot assess` when missing scope prevents judgment.
+
+```markdown
+**Verdict:** Pass | Needs changes | Cannot assess
+
+### Blocking
+1. **<Violation title>** — `path/to/file:line` | **Standard:** <file + rule>
+   - **Issue:** <what violates the documented standard>
+   - **Impact:** <why it matters in this codebase>
+
+### Optional
+1. **<Smell or note title>** — `path/to/file:line` | **Smell / Note:** <smell name or judgment call>
+   - **Issue:** <concrete code pattern>
+   - **Impact:** <why it matters in this codebase>
+```
 
 ## Re-review
 
-- Update your domain model incrementally for any new commits, verify each prior finding and check for regressions.
+- Inspect any new commits, verify each prior finding and check for regressions.
 - When the implementer challenges a finding or declines an optional note instead of changing code, verify their evidence against the code, callers and governing standards:
-  - **Withdraw** the finding if it was a misread, impossible-state guard, over-defensive demand or non-blocking preference.
+  - **Withdraw** the finding if it was a misread, legacy inertia overriding a confirmed target decision, a tooling-enforced check or a non-blocking style preference.
   - **Maintain or upgrade** the objection with sharper evidence if a real defect remains.
 - State clearly which findings are resolved, withdrawn or still open.
 

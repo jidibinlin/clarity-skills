@@ -14,7 +14,7 @@ To exercise a skill with two independent OMP sessions, see the [isolated agent t
 
 Requirements → technical design → implementation. Stage approval does not automatically launch the next stage.
 
-The original implementer uses `tdd` for initial behavior and behavioral repairs, then uses `code-review` in the current context to dispatch independent Spec and Standards reviewers. Repair rounds return directly to those same reviewers. Existing progress is continued when present, not required to start.
+The original implementer uses `tdd` for initial behavior and behavioral repairs, then uses `code-review` in the current context to dispatch independent Spec, Correctness and Standards reviewers. Repair rounds return directly to those same reviewers. Existing progress is continued when present, not required to start.
 
 `clarify-technical-design` remains one skill for the leader, closed-loop designers and their scouts. Designers clarify and write their assigned local models with the human. The leader takes over affected model revisions during coordination and whole-model review. Shared definitions have one authoritative location, and the complete model may include linked parts with one active writer per file. Whole-model review and final human approval remain distinct from local confirmation.
 
@@ -27,8 +27,8 @@ The original implementer uses `tdd` for initial behavior and behavioral repairs,
 - **Subagent prompts:** scope independent reviewers, design proposers and factual scouts; passed as references for each subagent to read directly.
 - [communication-style](rules/communication-style.md): session-wide rules for shared context, clear explanations, diagram-first habits and consequential questions.
 - [diagramming](diagramming/SKILL.md): on-demand visual modeling reference (Mermaid by default, plus static SVG and self-contained HTML previews when needed) for view selection, semantic color encoding, visual hierarchy, readability and verification.
-- [tdd](tdd/SKILL.md): the implementer's behavioral loop, including repair. [writing-good-tests.md](tdd/writing-good-tests.md) provides on-demand test-writing and mocking guidance, adapted from [Superpowers `bb92a77`](https://github.com/obra/superpowers/blob/bb92a77741419a4ab5f06e711a283343f1ada0c3/skills/test-driven-development/writing-good-tests.md) under its [MIT license](tdd/LICENSE.superpowers). [TESTING.md](tdd/TESTING.md) supplies shared test-quality criteria.
-- [code-review](code-review/SKILL.md): Spec and Standards review criteria and independent subagent dispatch. Returns separate reports; `implement` owns evaluation, repairs, rebuttals and re-review with the same reviewers.
+- [tdd](tdd/SKILL.md): the implementer's behavioral loop, including repair. [writing-good-tests.md](tdd/writing-good-tests.md) provides on-demand test-writing and mocking guidance, adapted from [Superpowers `bb92a77`](https://github.com/obra/superpowers/blob/bb92a77741419a4ab5f06e711a283343f1ada0c3/skills/test-driven-development/writing-good-tests.md) under its [MIT license](tdd/LICENSE.superpowers). [TESTING.md](tdd/TESTING.md) supplies behavioral test-quality criteria.
+- [code-review](code-review/SKILL.md): Spec, Correctness and Standards review criteria and independent subagent dispatch. Returns separate reports; `implement` owns evaluation, repairs, rebuttals and re-review with the same reviewers.
   Adapted from [Matt Pocock v1.3.1](https://github.com/mattpocock/skills/blob/v1.3.1/skills/engineering/code-review/SKILL.md) under its [MIT license](code-review/LICENSE.mattpocock).
 - [review-triage](review-triage/SKILL.md): on-demand evaluation and filtering of review reports—resolving false positives or over-defensive claims with the reviewer and keeping only genuinely useful items.
 - [parallel-design](parallel-design/SKILL.md): reusable peer-tier proposals run behind the scenes to mature designs before presenting them to the human.
@@ -42,7 +42,7 @@ Micro technical proposals and document drafts present concrete definitions with 
 
 ## Installation
 
-Register complete skill directories and their dependencies in the agent harness. Stages use `artifact-layout` and `review-triage`; implementation also uses `tdd` and `code-review`. Code reviewers read `tdd`'s TESTING.md directly. Resolve cross-skill resources through their registered owner and companion files relative to the installed skill. Reading a reference does not start its owner's workflow.
+Register complete skill directories and their dependencies in the agent harness. Stages use `artifact-layout` and `review-triage`; implementation also uses `tdd` and `code-review`. Resolve cross-skill resources through their registered owner and companion files relative to the installed skill. Reading a reference does not start its owner's workflow.
 
 Register [diagramming](diagramming/SKILL.md) alongside `communication-style` so sessions, `progressive-modeling`, requirements clarification, technical clarification and their independent reviewers can load it on demand. Requirements clarification, technical clarification, parallel design and code review use `progressive-modeling`. Register [brainstorming](brainstorming/SKILL.md) alongside it for optional exploration when a direction is unclear. Technical clarification also uses `collaboration-guidance` and `parallel-design`.
 

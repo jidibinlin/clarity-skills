@@ -1,6 +1,6 @@
 # Behavioral Testing Standard
 
-These criteria guide test construction and independent review. SKILL.md supplies the author method.
+These criteria guide behavioral test construction and verification. SKILL.md supplies the author method.
 
 ## Test value
 
