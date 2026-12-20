@@ -82,11 +82,11 @@ Read every proposal end to end before forming a preference:
    - **Complementary strengths:** Pick the cleanest **base** and graft at most 1–2 concrete ideas that fit cleanly. Never average incompatible architectures.
    - **Genuine divergence:** Competing valid directions depend on human priority, or an upstream boundary is underspecified. Surface that fork or missing constraint instead of guessing.
 
-## 5. Synthesize a mature proposal (or surface a genuine fork)
+## 5. Synthesize a mature working direction (or surface a genuine fork)
 
 Reduce human review burden. Do not turn every scope into an A/B grading exercise.
 
-- **Default (convergence or clear best base):** Synthesize **one mature proposal** from the winning base and any clean grafts. Present it normally through the calling workflow. Briefly note key rejected alternatives only when they clarify a real tradeoff. Do not dump raw proposal tables or rubric scores unless asked.
+- **Default (convergence or clear best base):** Synthesize **one mature working direction** from the winning base and any clean grafts, and hold its concrete feasibility details internally to guide subsequent turns. Start the calling workflow's human conversation with the core direction and shape first—waiting for confirmation before unpacking individual tradeoffs or detailed specifications across turns. Briefly note key rejected alternatives only when they clarify a real tradeoff. Do not dump raw proposal tables or rubric scores unless asked.
 - **Exception (genuine fork or missing constraint):** Surface only the specific fork or missing constraint to the human. Give concise options, tradeoffs, and a recommendation.
 
 The calling workflow owns subsequent drafting, confirmation and file writes.
