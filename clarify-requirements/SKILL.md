@@ -90,7 +90,7 @@ Adjust clarification depth to the supplied material. A sufficiently specified re
 
 ## Macro requirements: overview
 
-Apply progressive modeling within the assigned scope.
+Follow `progressive-modeling` within the assigned scope. Establish a working macro overview sufficient to guide closed-loop groups without elaborating group-level rules prematurely.
 
 - Clarify the problem, intended outcomes and business boundaries.
 - Identify the main actors, core concepts and end-to-end business flow.
@@ -108,17 +108,15 @@ Confirm and write the macro overview before advancing to micro groups and their 
 
 A closed-loop group is the unit of micro clarification. It covers a bounded business outcome across the relevant actors, concepts, rules and normal or exceptional paths.
 
-Apply progressive modeling within each closed-loop group.
+Follow `progressive-modeling` within each closed-loop group by treating the group itself as the current subject. Establish the group's overall flow and core rules before elaborating edge cases and exceptions.
 
 - Clarify triggering conditions, business rules, state changes, outcomes and consequential exceptions with the human.
 - Capture the reasons behind consequential business choices.
 - Assess when to present the complete group again, including its scenarios, rules and views.
 
-**Confirmation unit:** Confirm the whole group, not individual rules or exceptions.
-
 ### Micro output
 
-Confirm and write the complete closed-loop group, meeting [Coherent domain flows](REQUIREMENTS-MODEL.md#coherent-domain-flows) (including [Integration and readability](REQUIREMENTS-MODEL.md#integration-and-readability) and [Background, rationale and precision](REQUIREMENTS-MODEL.md#background-rationale-and-precision)). Revisit the macro requirements model when group clarification changes the overall understanding, and reconcile affected groups before advancing to dependent requirements.
+Confirm and write the complete closed-loop group as one coherent unit rather than confirming and writing individual rules or exceptions piecemeal, meeting [Coherent domain flows](REQUIREMENTS-MODEL.md#coherent-domain-flows) (including [Integration and readability](REQUIREMENTS-MODEL.md#integration-and-readability) and [Background, rationale and precision](REQUIREMENTS-MODEL.md#background-rationale-and-precision)). Revisit the macro requirements model when group clarification changes the overall understanding, and reconcile affected groups before advancing to dependent requirements.
 
 ## Write confirmed model content
 

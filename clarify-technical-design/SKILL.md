@@ -101,13 +101,13 @@ flowchart TD
     classDef done fill:#e6f4ea,stroke:#3b7a57,color:#183a27
 ```
 
-Apply progressive modeling within each design scope. Module decomposition may lead to multiple macro-to-micro cycles.
+Follow the registered `progressive-modeling` skill within each design scope. Module decomposition may lead to multiple macro-to-micro cycles.
 Integrate confirmed macro and micro groups as the design progresses.
 Reconfirm a changed macro basis before dependent micro design.
 
 ## Macro design
 
-Apply progressive modeling within this scope. Establish a working macro model before advancing dependent design.
+Follow `progressive-modeling` within this scope. Establish a working global macro model sufficient to guide group splits and dependent design, without elaborating group-internal details prematurely.
 
 From this stage, use reusable scouts for factual investigation; once likely investigation scopes are known, read `collaboration-guidance` and begin warming them up.
 
@@ -130,11 +130,10 @@ Determine which technologies to use based on the requirements and technical dire
 
 ### Macro output
 
-Deliver the confirmed global direction and roadmap before dependent design:
+Deliver the confirmed global direction and roadmap before dependent design. Before drafting the macro output, apply the registered `diagramming` skill and re-read the [TECHNICAL-MODEL.md](TECHNICAL-MODEL.md) sections below (even if read earlier in the session):
+
 - `issue.md`: work definition, group split, and Design Alignment Roadmap.
 - `technical.md` (macro sections): the settled boundaries, ownership, flows, and directional choices above, meeting [Purpose and completeness](TECHNICAL-MODEL.md#purpose-and-completeness), [Approved basis and decision rationale](TECHNICAL-MODEL.md#approved-basis-and-decision-rationale), [Macro runtime and collaboration model](TECHNICAL-MODEL.md#macro-runtime-and-collaboration-model), and [Document integration and readability](TECHNICAL-MODEL.md#document-integration-and-readability).
-
-Before drafting the macro output, re-read those listed sections of [TECHNICAL-MODEL.md](TECHNICAL-MODEL.md) (even if read earlier in the session) and apply the registered `diagramming` skill.
 
 Before presenting the complete macro draft to the human, start a fresh general-purpose subagent (not a code reviewer or codebase scout) for a behind-the-scenes editorial check. Pass [editorial-check-prompt.md](editorial-check-prompt.md) through the registered `clarify-technical-design` skill (the author does not need to read it). That subagent only reports findings. Reshape the draft yourself (using the registered `diagramming` skill when lifting dense text into diagrams) and re-check with that same subagent until it returns `Clean`, then present the draft to the human. If human feedback leads to substantive revisions before writing, re-check the revised draft until `Clean` before final confirmation.
 
@@ -144,9 +143,7 @@ Keep macro confirmation and writes focused on establishing clear group boundarie
 
 A closed-loop group is the unit of micro clarification. It covers a complete bounded behavior across collaborating owners, definitions, operations and flows.
 
-**Confirmation unit:** Confirm the whole group, not individual fields, types, interfaces or files.
-
-Apply progressive modeling within the group. Turn the current macro model into implementation-ready definitions, contracts and collaboration flows.
+Follow `progressive-modeling` within the group by treating the group itself as the current subject. Establish and align the group's own working macro model (ownership topology, core states or flows, key decisions and invariants) before elaborating its data definitions, interface contracts and exception boundaries. When group findings invalidate a global macro assumption, revise and reconfirm the affected macro basis before continuing.
 
 - For groups with meaningful design freedom (such as state ownership, concurrency, caching/sync, failure recovery, or cross-boundary protocols), follow `parallel-design` behind the scenes and reuse established proposers. Skip straightforward or tightly constrained groups.
 - Use the current macro model as the technical direction for the group’s micro proposal.
@@ -156,15 +153,13 @@ Apply progressive modeling within the group. Turn the current macro model into i
 
 ### Micro output
 
-Confirm and write the complete closed-loop group (`technical/<group>.md`, or the corresponding sections of `technical.md` for simple scopes), meeting the applicable sections of [TECHNICAL-MODEL.md](TECHNICAL-MODEL.md), especially:
+Confirm and write the complete closed-loop group as one coherent unit (`technical/<group>.md`, or the corresponding sections of `technical.md` for simple scopes) rather than confirming and writing individual fields, types, interfaces or files piecemeal. Before drafting each group output, apply the registered `diagramming` skill and re-read the applicable sections of [TECHNICAL-MODEL.md](TECHNICAL-MODEL.md) that it must meet (even if read earlier in the session), especially:
 
 - [Purpose and completeness](TECHNICAL-MODEL.md#purpose-and-completeness)
 - [Micro object and collaboration model](TECHNICAL-MODEL.md#micro-object-and-collaboration-model)
 - [Complete data-structure definitions](TECHNICAL-MODEL.md#complete-data-structure-definitions)
 - [Complete interface contracts](TECHNICAL-MODEL.md#complete-interface-contracts)
 - [Document integration and readability](TECHNICAL-MODEL.md#document-integration-and-readability)
-
-Before drafting each group output, re-read those listed sections of [TECHNICAL-MODEL.md](TECHNICAL-MODEL.md) (even if read earlier in the session) and apply the registered `diagramming` skill.
 
 Before presenting the complete group draft to the human, start a fresh general-purpose subagent (not a code reviewer or codebase scout) for a behind-the-scenes editorial check. Pass [editorial-check-prompt.md](editorial-check-prompt.md) through the registered `clarify-technical-design` skill (the author does not need to read it). That subagent only reports findings. Reshape any flagged issues yourself (using the registered `diagramming` skill when lifting code narration or dense text into diagrams, while preserving correctness-critical invariants and ordering) and re-check with that same subagent until it returns `Clean`. If human feedback leads to substantive revisions before writing, re-check the revised draft until `Clean` before final confirmation.
 

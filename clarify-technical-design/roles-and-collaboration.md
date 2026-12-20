@@ -13,7 +13,7 @@ The human initiates cross-group coordination and progression.
 For a split model, the leader writes `issue.md` and `technical.md`.
 
 1. **Plan with the human.**
-   Apply progressive modeling within the leader's scope to establish the macro direction.
+   Follow `progressive-modeling` within the leader's scope to establish the macro direction.
    Divide the scope into closed-loop design groups.
    Plan integration testing for the overall design.
 
@@ -65,7 +65,7 @@ Make design decisions for your assigned behavior directly with the human.
 Write your assigned files during local clarification.
 
 1. Establish the group's basis from the assignment and confirmed upstream decisions.
-2. Apply progressive modeling within the group's assigned scope. Establish its working macro model before elaborating dependent micro design; inherit confirmed upstream decisions without reopening them.
+2. Follow `progressive-modeling` within the group's assigned scope. Establish the group's working macro model before elaborating dependent micro design; inherit confirmed upstream decisions without reopening them.
    Apply [Clarification methods](SKILL.md#clarification-methods) and [Micro design](SKILL.md#micro-design) within that scope. Plan internal tests for the group.
 3. Obtain human confirmation. Follow **[Write confirmed model content](SKILL.md#write-confirmed-model-content)** for the assigned files.
 
