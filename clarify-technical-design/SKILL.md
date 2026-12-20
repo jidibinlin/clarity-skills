@@ -45,6 +45,15 @@ User: Yes.
 AI: Written using the confirmed version.
 ```
 
+### Editorial check
+
+Run this check behind the scenes before presenting a complete macro draft, a complete group draft, or review repairs to the human:
+
+- Start a fresh general-purpose subagent (not a code reviewer or codebase scout) for each draft stage. Pass [editorial-check-prompt.md](editorial-check-prompt.md) through the registered `clarify-technical-design` skill (the author does not need to read it).
+- The subagent only reports findings. Reshape flagged issues yourself while preserving correctness-critical invariants and ordering, using the registered `diagramming` skill when lifting dense text or code narration into diagrams.
+- Re-check with that same subagent until it returns `Clean`, then present the draft to the human.
+- If human feedback leads to substantive revisions before writing, re-check with that same subagent until `Clean` before final confirmation.
+
 ## Workflow
 
 The diagram shows the leader's whole-stage route.
@@ -135,7 +144,7 @@ Deliver the confirmed global direction and roadmap before dependent design. Befo
 - `issue.md`: work definition, group split, and Design Alignment Roadmap.
 - `technical.md` (macro sections): the settled boundaries, ownership, flows, and directional choices above, meeting [Purpose and completeness](TECHNICAL-MODEL.md#purpose-and-completeness), [Approved basis and decision rationale](TECHNICAL-MODEL.md#approved-basis-and-decision-rationale), [Macro runtime and collaboration model](TECHNICAL-MODEL.md#macro-runtime-and-collaboration-model), and [Document integration and readability](TECHNICAL-MODEL.md#document-integration-and-readability).
 
-Before presenting the complete macro draft to the human, start a fresh general-purpose subagent (not a code reviewer or codebase scout) for a behind-the-scenes editorial check. Pass [editorial-check-prompt.md](editorial-check-prompt.md) through the registered `clarify-technical-design` skill (the author does not need to read it). That subagent only reports findings. Reshape the draft yourself (using the registered `diagramming` skill when lifting dense text into diagrams) and re-check with that same subagent until it returns `Clean`, then present the draft to the human. If human feedback leads to substantive revisions before writing, re-check the revised draft until `Clean` before final confirmation.
+Before presenting the complete macro draft to the human, run [Editorial check](#editorial-check) with a fresh general-purpose subagent until it returns `Clean`.
 
 Keep macro confirmation and writes focused on establishing clear group boundaries and direction. Use concrete details from background proposals to verify feasibility, and let each group's micro design develop its implementation-ready data structures, interface contracts, and failure handling.
 
@@ -143,13 +152,22 @@ Keep macro confirmation and writes focused on establishing clear group boundarie
 
 A closed-loop group is the unit of micro clarification. It covers a complete bounded behavior across collaborating owners, definitions, operations and flows.
 
-Follow `progressive-modeling` within the group by treating the group itself as the current subject. Establish and align the group's own working macro model (ownership topology, core states or flows, key decisions and invariants) before elaborating its data definitions, interface contracts and exception boundaries. When group findings invalidate a global macro assumption, revise and reconfirm the affected macro basis before continuing.
+Start from the confirmed global macro model as this group's boundaries and direction, and follow `progressive-modeling` by treating the group itself as the current subject:
 
-- For groups with meaningful design freedom (such as state ownership, concurrency, caching/sync, failure recovery, or cross-boundary protocols), follow `parallel-design` behind the scenes and reuse established proposers. Skip straightforward or tightly constrained groups.
-- Use the current macro model as the technical direction for the group’s micro proposal.
-- Clarify changes, data structures, interfaces and exception cases with the human.
-- Consider data definitions and sequences together. Choose the starting point based on the design problem.
-- Align key decisions, invariants and failure boundaries with diagrams and tables first; present the complete declarations and contracts when confirming the group for writing.
+- Establish and align the group's own working macro model before elaborating its micro design.
+- Choose the starting view that best fits the problem, such as ownership topology, core states and flows, or core data shapes.
+- If group findings invalidate a global macro assumption, revise and reconfirm the affected macro basis before continuing.
+
+Before presenting a group's proposal, follow `parallel-design` behind the scenes when meaningful design freedom remains. Skip when confirmed constraints already fix the design, when the group is straightforward, or when the human explicitly asks to skip parallel proposals.
+
+Keep data definitions, boundary interfaces and sequences coherent, and focus human clarification on:
+
+- Key changes and core design decisions.
+- Core data structures and state semantics.
+- Boundary interfaces and collaboration contracts.
+- Consequential failure boundaries.
+
+Propose straightforward details directly within the agreed direction rather than asking the human about every routine item.
 
 ### Micro output
 
@@ -161,7 +179,7 @@ Confirm and write the complete closed-loop group as one coherent unit (`technica
 - [Complete interface contracts](TECHNICAL-MODEL.md#complete-interface-contracts)
 - [Document integration and readability](TECHNICAL-MODEL.md#document-integration-and-readability)
 
-Before presenting the complete group draft to the human, start a fresh general-purpose subagent (not a code reviewer or codebase scout) for a behind-the-scenes editorial check. Pass [editorial-check-prompt.md](editorial-check-prompt.md) through the registered `clarify-technical-design` skill (the author does not need to read it). That subagent only reports findings. Reshape any flagged issues yourself (using the registered `diagramming` skill when lifting code narration or dense text into diagrams, while preserving correctness-critical invariants and ordering) and re-check with that same subagent until it returns `Clean`. If human feedback leads to substantive revisions before writing, re-check the revised draft until `Clean` before final confirmation.
+Before presenting the complete group draft to the human, run [Editorial check](#editorial-check) with a fresh general-purpose subagent until it returns `Clean`.
 
 ## Document organization
 
@@ -204,7 +222,8 @@ The leader organizes this whole-model stage and repairs findings across the comp
 - Keep the same reviewer through all follow-ups and reassessments by continuing its supported conversation channel rather than dispatching a fresh reviewer. Start a new reviewer only if the original reviewer session is unavailable (for example, after resuming in a new session), and pass the prior review conversations and decisions.
 - When review results return, read and follow `review-triage` to verify findings, resolve false positives or over-defensive blocking claims directly with the original reviewer through its conversation channel, and produce a filtered report of genuinely useful items.
 - When findings remain after filtering, present the full filtered report alongside proposed repairs or decision options. Do not compress surviving findings into a terse checklist.
-- Before drafting review repairs, re-read [Purpose and completeness](TECHNICAL-MODEL.md#purpose-and-completeness) and [Document integration and readability](TECHNICAL-MODEL.md#document-integration-and-readability) (even if read earlier in the session) and apply the registered `diagramming` skill. Keep repairs at the design level, and do not limit patches to appending text. When a repair adds or changes flow, state or concurrency rules, update or add the owning diagram or table instead of stacking branches onto existing bullets. Before presenting review repairs to the human, start a fresh general-purpose subagent (not a code reviewer or codebase scout) with [editorial-check-prompt.md](editorial-check-prompt.md) to check the patched sections, reshape any flagged issues yourself (using `diagramming` when updating or adding diagrams), and re-check with that same subagent until it returns `Clean`.
+- Before drafting review repairs, apply the registered `diagramming` skill and re-read [Purpose and completeness](TECHNICAL-MODEL.md#purpose-and-completeness) and [Document integration and readability](TECHNICAL-MODEL.md#document-integration-and-readability) (even if read earlier in the session). Keep repairs at the design level, and update or add the owning diagram or table when a repair changes flow, state or concurrency rules instead of stacking branches onto bullets.
+- Before presenting review repairs to the human, run [Editorial check](#editorial-check) on the patched sections with a fresh general-purpose subagent until it returns `Clean`.
 - After human confirmation of review repairs—or of changes requested during final human approval—follow [Write confirmed model content](#write-confirmed-model-content) and return the updated model to the same reviewer through its conversation channel, supplying the previous and current review commit IDs for versioned work. If the first review predates version control, see **Inspect versions during review** in `artifact-layout`.
 - Obtain final human approval once the review passes with no remaining findings, or after the human resolves any remaining contested findings without model edits.
 
