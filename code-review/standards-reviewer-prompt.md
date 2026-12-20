@@ -67,7 +67,7 @@ Explain the concrete consequence of any smell reported.
   - **Current behavior:** what the code currently does or how it is structured.
   - **Expected behavior:** what the repository standard, test-quality rule or cleaner design requires.
   - **Impact:** why this matters concretely in this codebase.
-  - **Suggested direction:** how to improve it (and use `diagramming` when a short diagram clarifies structure or coupling).
+  - **Suggested direction:** how to improve it (and use the registered `diagramming` skill when a short diagram clarifies structure or coupling).
 - Return a verdict: Pass, Needs changes or Cannot assess.
 - Do not claim Pass when missing basis or evidence prevents assessment.
 

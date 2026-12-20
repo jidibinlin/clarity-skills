@@ -18,7 +18,7 @@ Review direction first, details second. First judge whether the macro direction,
 
 Cross-check the full file tree, declarations and interfaces against those traces. Inspect the actual definitions in the model or its canonical references, distinguishing concrete declarations and native/dynamic schemas from inventories of intended state. Follow creation, mutation and consumption to assess lifetime and invariant ownership. Check that foundational definitions support their consumers and that macro guarantees reach concrete mechanisms.
 
-Inspect diagrams against `diagramming` alongside supporting source and feasibility evidence. Compare the limited macro-flow plan with project test facilities, participants and expected outcomes. Distinguish planned tests from checks already performed.
+Inspect diagrams against the registered `diagramming` skill alongside supporting source and feasibility evidence. Compare the limited macro-flow plan with project test facilities, participants and expected outcomes. Distinguish planned tests from checks already performed.
 
 Compare the definitions and flows presented for human confirmation with the current model; ensure integration preserved their concrete content. Check progressive agreement and prior confirmation of written content. Preserve the approved target's authority over legacy code.
 

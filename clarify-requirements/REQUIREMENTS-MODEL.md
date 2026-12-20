@@ -30,13 +30,13 @@ Background and rationale are proportionate to what the reader needs to understan
 
 Visual views (Mermaid by default, with static SVG or self-contained HTML previews when layout or interaction requires them) explain material flows, relationships, scope and UI behavior. They agree with the prose, distinguish changed and preserved behavior, make external responsibilities clear, and reflect actual rules across normal and exceptional paths.
 
-`diagramming` owns visual conventions and verification; preserve verification evidence alongside the model.
+The registered `diagramming` skill owns visual conventions and verification; preserve verification evidence alongside the model.
 
 ## Authorization and evidence validity
 
 Specification content—including reconciled macro updates and affected cross-flow rules—has human confirmation before it is written; candidate content remains in conversation. The original author and independent original reviewer carry repairs through to Pass.
 
-Review and final human approval concern the current result. Final approval is distinct from write consent and does not authorize the next stage. `artifact-layout` owns workspace and artifact conventions.
+Review and final human approval concern the current result. Final approval is distinct from write consent and does not authorize the next stage. The registered `artifact-layout` skill owns workspace and artifact conventions.
 
 ## Review coverage
 

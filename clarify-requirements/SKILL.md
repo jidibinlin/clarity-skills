@@ -96,7 +96,7 @@ Follow `progressive-modeling` within the assigned scope. Establish a working mac
 - Identify the main actors, core concepts and end-to-end business flow.
 - Distinguish required changes from preserved behavior and exclusions.
 - State the compatibility stance explicitly (whether backward compatibility is required or direct breaking replacement is allowed, and why).
-- Use visual views (Mermaid by default, or other views per `diagramming` when layout or interaction requires them) where they help explain the overall flow, relationships or UI structure.
+- Use visual views (Mermaid by default, or other views per the registered `diagramming` skill when layout or interaction requires them) where they help explain the overall flow, relationships or UI structure.
 
 Retain imposed technical constraints when they affect requirements. Leave realization choices to subsequent design.
 
@@ -120,7 +120,7 @@ Confirm and write the complete closed-loop group as one coherent unit rather tha
 
 ## Write confirmed model content
 
-Read `artifact-layout` and follow **Record a confirmed write** for all workspace files, including `issue.md` and review repairs. Record all changes covered by one confirmation together.
+Read the registered `artifact-layout` skill and follow **Record a confirmed write** for all workspace files, including `issue.md` and review repairs. Record all changes covered by one confirmation together.
 
 Integrate confirmed overviews and groups as clarification progresses.
 
@@ -136,7 +136,7 @@ Keep unconfirmed proposals in conversation, not candidate files.
 - Before submitting a versioned model, verify that all model files in scope are committed and include the current commit ID in the handoff.
 - Dispatch an independent review subagent with the complete current model, its sources and confirmation evidence, and retain its reviewer reference. Pass [reviewer-prompt.md](reviewer-prompt.md) as a prompt reference for the reviewer to read directly; the caller does not need to read it.
 - Keep the same reviewer through all follow-ups and reassessments by continuing its supported conversation channel rather than dispatching a fresh reviewer. Start a new reviewer only if the original reviewer session is unavailable (for example, after resuming in a new session), and pass the prior review conversations and decisions.
-- When review results return, read and follow `review-triage` to verify findings, resolve false positives or over-defensive blocking claims directly with the original reviewer through its conversation channel, and produce a filtered report of genuinely useful items.
+- When review results return, read and follow the registered `review-triage` skill to verify findings, resolve false positives or over-defensive blocking claims directly with the original reviewer through its conversation channel, and produce a filtered report of genuinely useful items.
 - When findings remain after filtering, present the filtered report in full (without compressing surviving findings into a terse checklist) alongside proposed repairs or decision options.
 - After human confirmation of review repairs—or of changes requested during final human approval—follow [Write confirmed model content](#write-confirmed-model-content) and return the updated model to the same reviewer through its conversation channel, supplying the previous and current review commit IDs for versioned work. If the first review predates version control, see **Inspect versions during review** in `artifact-layout`.
 - Obtain final human approval once the review passes with no remaining findings, or after the human resolves any remaining contested findings without model edits.

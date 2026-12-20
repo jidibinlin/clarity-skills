@@ -43,7 +43,7 @@ Distinguish source-design problems from implementation defects.
   - **Current behavior:** what the code actually does.
   - **Expected behavior:** what the governing requirement or design specifies.
   - **Impact:** why the difference matters in practice.
-  - **Suggested direction:** how to resolve it (and use `diagramming` when a short diagram clarifies structure, flow or state).
+  - **Suggested direction:** how to resolve it (and use the registered `diagramming` skill when a short diagram clarifies structure, flow or state).
 - Return a verdict: Pass, Needs changes or Cannot assess.
 - Do not claim Pass when missing basis or evidence prevents assessment.
 

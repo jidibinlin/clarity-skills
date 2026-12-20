@@ -29,7 +29,7 @@ flowchart TD
 
 Read the assigned requirements, design and relevant code.
 
-Use `tdd` in the current context to implement the work.
+Use the registered `tdd` skill in the current context to implement the work.
 Follow repository conventions.
 Complete affected callers, tests and documentation.
 
@@ -45,7 +45,7 @@ Complete implementation and verification.
 Commit only this task's changes before the first review.
 
 Use the `code-review` skill in the current context.
-When review reports return, read and follow `review-triage` to verify findings, resolve false positives or over-defensive blocking claims directly with the original reviewers, and produce a filtered report of genuinely useful items.
+When review reports return, read and follow the registered `review-triage` skill to verify findings, resolve false positives or over-defensive blocking claims directly with the original reviewers, and produce a filtered report of genuinely useful items.
 
 Act on the filtered report:
 - For verified fixes, update the code, verify the fixes and commit only this round's changes.
