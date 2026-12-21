@@ -127,7 +127,8 @@ Clarify the technical direction within this scope with the human. Follow [Progre
 Settle:
 
 - Topology and responsibility boundaries.
-- State ownership and core data flow.
+- State authority and core data flow (one authoritative owner and minimal update paths).
+- Consistency requirements (keep guarantees as simple as requirements allow, avoiding unnecessary synchronization).
 - Required scenarios and cross-boundary collaboration.
 - Reuse and necessary changes.
 - Compatibility stance (whether to preserve compatibility or replace directly without compatibility layers).
@@ -164,6 +165,7 @@ Keep data definitions, boundary interfaces and sequences coherent, and focus hum
 
 - Key changes and core design decisions.
 - Core data structures and state semantics.
+- State authority and consistency boundaries (keep writes on authoritative paths and reads simple).
 - Boundary interfaces and collaboration contracts.
 - Consequential failure boundaries.
 

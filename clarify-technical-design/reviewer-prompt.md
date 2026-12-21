@@ -14,7 +14,11 @@ Assess the current model against approved requirements, original context, concre
 
 ## Follow the realization
 
-Review direction first, details second. First judge whether the macro direction, boundaries, state ownership and core tradeoffs are sound—a wrong direction is a major defect. Then trace scenarios from macro entry to concrete micro operations to verify whether details support that direction and fit project inertia. Keep judgments proportionate; do not nitpick. Compare topology, sequences, data/state ownership and concurrency with the promised behavior and boundary contracts.
+Review direction first, details second:
+
+- Judge the macro direction first: boundaries, state authority, consistency guarantees, and core tradeoffs should be sound and simple. A wrong direction, split authority, or unnecessary synchronization is a major defect.
+- Then trace scenarios from macro entry to micro operations to verify that details support the direction and fit project inertia.
+- Compare topology, sequences, state authority, and concurrency against the promised behavior and boundary contracts. Keep judgments proportionate and do not nitpick.
 
 Cross-check the full file tree, declarations and interfaces against those traces. Inspect the actual definitions in the model or its canonical references, distinguishing concrete declarations and native/dynamic schemas from inventories of intended state. Follow creation, mutation and consumption to assess lifetime and invariant ownership. Check that foundational definitions support their consumers and that macro guarantees reach concrete mechanisms.
 

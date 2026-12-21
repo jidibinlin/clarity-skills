@@ -21,7 +21,10 @@ Return a focused **proposal skeleton**, not an exhaustive final specification. U
 
 Cover these four sections:
 
-1. **Topology and state ownership:** participating components or modules, responsibilities, single state owners, and how this fits the enclosing system.
+1. **Topology and state authority:**
+   - Participating modules, responsibilities, and fit with the enclosing system.
+   - One authoritative owner per core state with narrow update paths.
+   - Simplest consistency boundary that meets requirements.
 2. **Core data shapes and boundary contracts:** concrete data structures or schemas and key interface boundaries (leave ordinary internal helpers and function-body control flow out).
 3. **Key flows, concurrency and failure boundaries:** normal path, concurrency and ordering semantics, and consequential failure or recovery paths.
 4. **Tradeoff rationale:**

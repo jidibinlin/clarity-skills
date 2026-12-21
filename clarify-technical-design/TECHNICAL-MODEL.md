@@ -68,7 +68,13 @@ The model includes macro topology and sequence diagrams.
 
 ### Data flow and state authority
 
-- Data ownership and flow are clear.
+- Data ownership and flow are clear:
+  - Each core state converges on one authoritative owner and minimal update paths.
+  - Consumers and derived views read authoritative state instead of recomputing it.
+- Consistency requirements are explicit:
+  - Keep guarantees as simple as requirements allow.
+  - Prefer single-authority reads or bounded staleness over extra synchronization.
+  - Add stronger guarantees only where required.
 - Crossing representations and payload mappings are defined.
 
 ### Concurrency and ordering
@@ -88,7 +94,10 @@ Micro views describe complete behavior within closed-loop groups.
 
 ### Topology and ownership
 
-- Collaborating modules, objects and definitions have clear responsibilities and state ownership.
+- Collaborating modules, objects and definitions have clear responsibilities and state ownership:
+  - Keep authoritative state updates on narrow paths.
+  - Read paths and non-authoritative callers do not implicitly advance state or silently fall back to recomputing it.
+- State refresh and consistency follow the macro guarantee with minimal coordination, avoiding redundant sync or repair paths.
 - Their relationships and mappings to files and macro participants are clear.
 
 ### Sequences and operations
