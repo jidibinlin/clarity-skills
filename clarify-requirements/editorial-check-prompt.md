@@ -23,8 +23,8 @@ Check four boundaries through that lens:
    - Flag premature implementation mechanics (internal data structures, code-level APIs, storage schemas or private module plumbing) unless they are explicit imposed constraints that affect requirements.
    - **Protect precision:** never ask the author to drop numbers, triggering conditions, edge cases, exclusions or failure outcomes. Ask them to express those exact rules clearly at the domain level.
 2. **Use the right visual model for flows and detailed rules (guided by `diagramming`):**
-   - Flag multi-condition gating, branching business rules, state lifecycles, or multi-actor flows buried inside dense prose, long bullets or overloaded table cells—including detailed rule sections, not only the top-level overview, or stacked onto old bullets during repairs.
-   - Recommend the specific view from `diagramming` (a focused local `flowchart` for gating/branching, a `stateDiagram-v2` for entity lifecycles, a `sequenceDiagram` for actor interactions, or a concise one-outcome-per-cell matrix) so the author reshapes visually instead of shuffling text.
+   - Flag non-linear behavior or rules—such as branching conditions, state lifecycles, multi-actor flows, relationships, layouts, or multi-factor combinations—buried inside dense prose, long bullets or overloaded table cells. Check detailed rule sections as well as top-level overviews, including branches stacked onto old bullets during repairs.
+   - Recommend the fitting view from `diagramming` (such as a local Mermaid diagram, compact matrix, static SVG, or HTML preview) so the author reshapes visually instead of shuffling text between containers.
    - Flag prose or bullets that narrate a diagram step by step instead of stating only the intent, constraints or rationale the diagram cannot show.
 3. **Scope discipline and single-place declaration:**
    - Flag macro overviews that prematurely dump group-internal exception matrices or edge-case detail.
@@ -41,7 +41,7 @@ Check four boundaries through that lens:
 - Otherwise, return **Reshape needed** followed by concrete findings. For each finding, state:
   - **Location:** section heading and approximate quote or item.
   - **Why it hurts human readability or requirements level:** which boundary it violates.
-  - **Reshape direction:** the concrete structural rewrite, including the specific `diagramming` view when a local diagram or matrix should replace dense rule text.
+  - **Reshape direction:** the concrete structural rewrite, including the fitting `diagramming` view when a visual should replace dense rule text.
 
 ## 4. Re-check the entire revised draft until Clean
 

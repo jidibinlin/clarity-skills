@@ -24,15 +24,11 @@ Author, refine and review visual models so structure, relationships, flow, seque
 
 Prefer Mermaid for relational diagrams because it lays out automatically and diffs cleanly. Escalate to static SVG only for geometry or spatial layout, and to self-contained HTML only for UI layout or interactive state previews.
 
-### Use local visuals for detailed rules
+### Use visuals at local detail, not only top-level overviews
 
-Diagrams are not only for top-level architecture or end-to-end overview sections. Use focused local diagrams or concise matrices right inside detailed rule sections when text would otherwise stack conditions or transitions:
+Visuals are not reserved for top-level architecture or end-to-end overview sections. Whenever a detailed rule, constraint, or mechanism has non-linear structure—such as stacked conditions, transitions, ordering, relationships, spatial or time geometry, or multi-factor combinations—place a small, focused visual right where the rule lives instead of forcing the reader to untangle it from prose. Choose the fitting view from the table above (a local Mermaid diagram, compact matrix, static SVG, or HTML preview).
 
-- **Multi-condition gating or branching:** embed a small `flowchart` decision chain instead of chaining conditions with semicolons.
-- **Per-entity or record lifecycles:** embed a focused `stateDiagram-v2` showing creation, freeze, update, expiration or invalidation transitions.
-- **Ordering and partial-failure rules:** embed a short `flowchart` or local `sequenceDiagram` showing commit order and fallback paths.
-- **Multi-dimensional permission or eligibility rules:** use a compact matrix table with one concise outcome per cell instead of prose paragraphs inside cells.
-- **Skip filler visuals:** keep single rules, simple constraints or pure decision rationale in short plain prose.
+Skip filler visuals: keep single rules, simple constraints, and pure rationale in short plain prose.
 
 ## Use color and visual hierarchy for meaning
 
