@@ -102,7 +102,13 @@ Retain imposed technical constraints when they affect requirements. Leave realiz
 
 ### Macro output
 
-Confirm and write the macro overview before advancing to micro groups and their open decisions, meeting [Scope and domain meaning](REQUIREMENTS-MODEL.md#scope-and-domain-meaning), [Integration and readability](REQUIREMENTS-MODEL.md#integration-and-readability), and [Visual views and evidence](REQUIREMENTS-MODEL.md#visual-views-and-evidence).
+Confirm and write the macro overview before advancing to micro groups and their open decisions. Before drafting the macro output, apply the registered `diagramming` skill and re-read the [REQUIREMENTS-MODEL.md](REQUIREMENTS-MODEL.md) sections below (even if read earlier in the session):
+
+- [Scope and domain meaning](REQUIREMENTS-MODEL.md#scope-and-domain-meaning)
+- [Integration and readability](REQUIREMENTS-MODEL.md#integration-and-readability)
+- [Visual views and evidence](REQUIREMENTS-MODEL.md#visual-views-and-evidence)
+
+Before presenting the complete macro draft to the human, read and follow the registered `editorial-check` skill, passing [editorial-check-prompt.md](editorial-check-prompt.md) as the check prompt.
 
 ## Micro requirements
 
@@ -116,7 +122,14 @@ Follow `progressive-modeling` within each closed-loop group by treating the grou
 
 ### Micro output
 
-Confirm and write the complete closed-loop group as one coherent unit rather than confirming and writing individual rules or exceptions piecemeal, meeting [Coherent domain flows](REQUIREMENTS-MODEL.md#coherent-domain-flows) (including [Integration and readability](REQUIREMENTS-MODEL.md#integration-and-readability) and [Background, rationale and precision](REQUIREMENTS-MODEL.md#background-rationale-and-precision)). Revisit the macro requirements model when group clarification changes the overall understanding, and reconcile affected groups before advancing to dependent requirements.
+Confirm and write the complete closed-loop group as one coherent unit rather than confirming and writing individual rules or exceptions piecemeal. Before drafting each group output, apply the registered `diagramming` skill and re-read the applicable sections of [REQUIREMENTS-MODEL.md](REQUIREMENTS-MODEL.md) (even if read earlier in the session), especially:
+
+- [Coherent domain flows](REQUIREMENTS-MODEL.md#coherent-domain-flows) (including [Integration and readability](REQUIREMENTS-MODEL.md#integration-and-readability) and [Background, rationale and precision](REQUIREMENTS-MODEL.md#background-rationale-and-precision))
+- [Visual views and evidence](REQUIREMENTS-MODEL.md#visual-views-and-evidence)
+
+Before presenting the complete group draft to the human, read and follow the registered `editorial-check` skill, passing [editorial-check-prompt.md](editorial-check-prompt.md) as the check prompt.
+
+Revisit the macro requirements model when group clarification changes the overall understanding, and reconcile affected groups before advancing to dependent requirements.
 
 ## Write confirmed model content
 
@@ -138,6 +151,8 @@ Keep unconfirmed proposals in conversation, not candidate files.
 - Keep the same reviewer through all follow-ups and reassessments by continuing its supported conversation channel rather than dispatching a fresh reviewer. Start a new reviewer only if the original reviewer session is unavailable (for example, after resuming in a new session), and pass the prior review conversations and decisions.
 - When review results return, read and follow the registered `review-triage` skill to verify findings, resolve false positives or over-defensive blocking claims directly with the original reviewer through its conversation channel, and produce a filtered report of genuinely useful items.
 - When findings remain after filtering, present the filtered report in full (without compressing surviving findings into a terse checklist) alongside proposed repairs or decision options.
+- Before drafting review repairs, apply the registered `diagramming` skill and re-read [Integration and readability](REQUIREMENTS-MODEL.md#integration-and-readability) and [Visual views and evidence](REQUIREMENTS-MODEL.md#visual-views-and-evidence) (even if read earlier in the session). Update or add the owning diagram or table when a repair changes flows, states or multi-condition rules instead of stacking branches onto bullets.
+- Before presenting review repairs to the human, read and follow the registered `editorial-check` skill on the patched sections, passing [editorial-check-prompt.md](editorial-check-prompt.md) as the check prompt.
 - After human confirmation of review repairs—or of changes requested during final human approval—follow [Write confirmed model content](#write-confirmed-model-content) and return the updated model to the same reviewer through its conversation channel, supplying the previous and current review commit IDs for versioned work. If the first review predates version control, see **Inspect versions during review** in `artifact-layout`.
 - Obtain final human approval once the review passes with no remaining findings, or after the human resolves any remaining contested findings without model edits.
 

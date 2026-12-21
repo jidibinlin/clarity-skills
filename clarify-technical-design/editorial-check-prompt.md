@@ -24,7 +24,7 @@ Check four boundaries through that lens:
    - Do not settle for renaming one identifier when the whole block still walks through code. Direct the author to model the behavior as structure, states, flows or sequences, leaving only boundary contracts and invariants in text.
    - **Protect true design depth:** never ask the author to drop correctness-critical timing or ordering constraints, state invariants, boundary contracts or failure semantics. Ask them to express those same guarantees at the design level.
 2. **Use the right visual model (guided by `diagramming`):**
-   - Flag lifecycles, state transitions, branching logic, concurrency or multi-actor coordination buried in dense prose, bullets or tables—or stacked onto old bullets during repairs.
+   - Flag multi-condition gating, lifecycles, state transitions, branching logic, concurrency or multi-actor coordination buried in dense prose, bullets or tables—including detailed rule sections, not only top-level overviews, or stacked onto old bullets during repairs.
    - Recommend the specific diagram view from `diagramming` (such as a state diagram for lifecycle and flag transitions, a flowchart for branching decisions, a sequence diagram for cross-actor order, or a topology view for ownership) so the author rewrites visually instead of shuffling text between bullets and table cells.
    - Flag prose or bullets that narrate a diagram step by step instead of explaining only the intent, invariants or tradeoffs the diagram cannot show.
 3. **Scope discipline and single-place declaration:**
