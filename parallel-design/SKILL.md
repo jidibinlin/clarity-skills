@@ -82,11 +82,11 @@ Read every proposal end to end before forming a preference:
    - **Complementary strengths:** Pick the cleanest **base** and graft at most 1–2 concrete ideas that fit cleanly. Never average incompatible architectures.
    - **Genuine divergence:** Competing valid directions depend on human priority, or an upstream boundary is underspecified. Surface that fork or missing constraint instead of guessing.
 
-## 5. Synthesize a mature working direction (or surface a genuine fork)
+## 5. Synthesize a coherent working proposal (or surface a genuine fork)
 
-Reduce human review burden. Do not turn every scope into an A/B grading exercise.
+Reduce human review burden by delivering a clear, unified design rather than raw competing drafts.
 
-- **Default (convergence or clear best base):** Synthesize **one mature working direction** from the winning base and any clean grafts, and hold its concrete feasibility details internally to guide subsequent turns. Start the calling workflow's human conversation with the core direction and shape first—waiting for confirmation before unpacking individual tradeoffs or detailed specifications across turns. Briefly note key rejected alternatives only when they clarify a real tradeoff. Do not dump raw proposal tables or rubric scores unless asked.
-- **Exception (genuine fork or missing constraint):** Surface only the specific fork or missing constraint to the human. Give concise options, tradeoffs, and a recommendation.
+- **Default (convergence or clear best base):** Synthesize **one coherent working proposal** from the winning base and any clean grafts. Present concisely how it works end to end so the human can evaluate the design as a whole before refining open choices and full details across later turns. Note key rejected alternatives briefly when they clarify a real tradeoff, and keep raw proposal tables and rubric scores behind the scenes unless asked.
+- **Exception (genuine fork or missing constraint):** Present each competing direction as a brief, coherent approach with its tradeoffs and your recommendation, so the human can decide with full context.
 
 The calling workflow owns subsequent drafting, confirmation and file writes.

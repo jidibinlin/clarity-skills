@@ -47,12 +47,11 @@ AI: Written using the confirmed version.
 
 ### Progressive alignment
 
-Align each scope with the human across turns rather than putting the skeleton, every tradeoff or a complete draft into one message:
+Align each scope with the human in clear, progressive steps:
 
-- **Turn 1 — align the skeleton and pause:** Present only the scope's overall shape, boundaries and key responsibilities, plus a one-line title list of any genuinely unresolved decisions ahead. Stop and wait for the human to confirm the skeleton before expanding individual tradeoffs or detailed contracts.
-- **Only ask about real decisions:** Treat constraints already settled by approved requirements, confirmed upstream decisions or repository conventions as given premises—do not repackage them as open tradeoffs.
-- **One cohesive topic per turn:** Once the skeleton is confirmed, walk through unresolved decisions from upstream to downstream, focusing on one cohesive topic per turn unless the human asks to batch them.
-- **Keep background work behind the scenes:** Use concrete details from `parallel-design` proposals to verify feasibility internally; do not pull group-internal details into macro alignment, and move to the complete write-ready draft (and `editorial-check`) only after the scope's direction and real tradeoffs are aligned.
+- **Start with a coherent working proposal:** In your first turn for a scope, present a concise working proposal showing how the design works end to end within that scope—clear enough for the human to follow and evaluate—with genuinely open choices noted briefly in context. Pause for feedback on the proposal first.
+- **Resolve open choices in context:** Once the proposal lands, walk through remaining choices that genuinely need human judgment from upstream to downstream, one cohesive topic per turn (unless the human asks to batch them). Treat settled requirements, upstream confirmations, and repository conventions as given premises, and ground each open choice in the current proposal so the human sees how each option changes the design.
+- **Draft the full specification last:** Once the working proposal and key choices are aligned, draft the complete specification for this scope and run `editorial-check`.
 
 ## Workflow
 
@@ -122,7 +121,7 @@ From this stage, use reusable scouts for factual investigation; once likely inve
 
 Before starting macro alignment, follow the registered `parallel-design` skill behind the scenes to mature the direction. Gather minimal factual grounding first if needed. Skip only when confirmed constraints already fix the direction, or when the human explicitly asks to skip parallel proposals.
 
-Clarify the technical direction within this scope with the human. Follow [Progressive alignment](#progressive-alignment): in your first message, align only the global topology, boundaries and roadmap (listing genuine open macro tradeoffs by title only) and wait for confirmation before walking through them one cohesive topic per turn, leaving group-internal choices to micro design.
+Clarify the technical direction with the human following [Progressive alignment](#progressive-alignment): start with a concise end-to-end macro proposal and roadmap, keeping group-internal design for micro clarification.
 
 Settle:
 
@@ -159,7 +158,7 @@ Start from the confirmed global macro model as this group's boundaries and direc
 - Choose the starting view that best fits the problem, such as ownership topology, core states and flows, or core data shapes.
 - If group findings invalidate a global macro assumption, revise and reconfirm the affected macro basis before continuing.
 
-Before starting group alignment, follow the registered `parallel-design` skill behind the scenes when meaningful design freedom remains. Skip when confirmed constraints already fix the design, when the group is straightforward, or when the human explicitly asks to skip parallel proposals. Follow [Progressive alignment](#progressive-alignment): in your first message, align only the group's working macro model (listing genuine open decisions by title only) and wait for confirmation before walking through open contracts or presenting a complete write-ready draft.
+Before starting group alignment, follow the registered `parallel-design` skill behind the scenes when meaningful design freedom remains. Skip when confirmed constraints already fix the design, when the group is straightforward, or when the human explicitly asks to skip parallel proposals. Follow [Progressive alignment](#progressive-alignment): start with a concise end-to-end working proposal for the group before refining contracts and drafting the complete specification.
 
 Keep data definitions, boundary interfaces and sequences coherent, and focus human clarification on:
 
